@@ -1,0 +1,4056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSky LMS — English Learning Platform</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --red-950: #450a0a;
+      --red-900: #7f1d1d;
+      --red-800: #991b1b;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-500: #ef4444;
+      --red-400: #f87171;
+      --red-200: #fecaca;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --white: #ffffff;
+      --ink-900: #111827;
+      --ink-700: #374151;
+      --ink-500: #6b7280;
+      --border: rgba(220, 38, 38, 0.14);
+      --border-soft: rgba(220, 38, 38, 0.08);
+      --green-600: #16a34a;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+      --shadow-xs: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 6px 20px rgba(153, 27, 27, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 16px 38px rgba(153, 27, 27, 0.11), 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 24px 56px rgba(127, 29, 29, 0.18), 0 8px 20px rgba(15, 23, 42, 0.08);
+      --radius-sm: 14px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-full: 999px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: #fdf8f8;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(239, 68, 68, 0.13) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(251, 146, 60, 0.10) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(220, 38, 38, 0.09) 0px, transparent 55%),
+        linear-gradient(180deg, #ffffff 0%, #fcf4f4 50%, #f9ebeb 100%);
+      background-attachment: fixed;
+      color: var(--ink-900);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(185, 28, 28, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-2deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.32); }
+      70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(255, 255, 255, 0.82);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.12);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.03);
+      padding: 13px 22px;
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      transition: transform var(--transition);
+    }
+
+    .brand:hover { transform: translateX(2px); }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--red-900), var(--red-600));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-500);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fff5f5, #fee2e2);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      color: var(--red-800);
+      padding: 7px 15px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #991b1b 100%);
+      color: var(--white);
+      box-shadow: 0 10px 22px rgba(220, 38, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(220, 38, 38, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-soft {
+      background: rgba(254, 242, 242, 0.9);
+      color: var(--red-700);
+      border: 1px solid rgba(220, 38, 38, 0.18);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-soft:hover {
+      background: var(--red-100);
+      border-color: rgba(220, 38, 38, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--red-700);
+      border: 1.5px solid #fca5a5;
+    }
+
+    .btn-outline:hover {
+      background: var(--red-50);
+      border-color: var(--red-500);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 65%, #15803d 100%);
+      color: var(--white);
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(22, 163, 74, 0.34);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 12.5px;
+      border-radius: 11px;
+    }
+
+    /* Container & Cards */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 18px 70px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      outline: 1px solid rgba(220, 38, 38, 0.11);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      animation: fadeUp 0.45s var(--transition) both;
+    }
+
+    .auth-wrapper {
+      max-width: 460px;
+      margin: 36px auto;
+      position: relative;
+    }
+
+    .auth-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 auto 16px;
+      box-shadow: 0 12px 26px rgba(220, 38, 38, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      animation: pulseRing 2.8s infinite;
+    }
+
+    .auth-title {
+      text-align: center;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink-900);
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .auth-desc {
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-500);
+      margin-bottom: 24px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-700);
+      margin-bottom: 7px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #e5e7eb;
+      background: #fafafa;
+      color: var(--ink-900);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .form-input:hover, .form-select:hover, .form-textarea:hover {
+      border-color: #fca5a5;
+      background: var(--white);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--red-600);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14);
+    }
+
+    .form-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .otp-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 100%);
+      border: 1.5px dashed var(--red-400);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .otp-code {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 9px;
+      color: var(--red-700);
+      margin: 6px 0;
+    }
+
+    /* Role Selection */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .role-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff8f8 100%);
+      border: 1.5px solid rgba(220, 38, 38, 0.16);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .role-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--red-500);
+      background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .role-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      background: linear-gradient(135deg, var(--red-100), #ffe4e6);
+      color: var(--red-700);
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.12);
+    }
+
+    /* Section Headers & Grid */
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(220, 38, 38, 0.1);
+    }
+
+    .panel-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-900);
+      letter-spacing: -0.02em;
+    }
+
+    .panel-sub {
+      font-size: 13.5px;
+      color: var(--ink-500);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .sub-card {
+      background: var(--white);
+      border: 1px solid rgba(220, 38, 38, 0.12);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .sub-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #ffffff 0%, #fff9f9 100%);
+      border: 1px solid rgba(220, 38, 38, 0.12);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-xs);
+      transition: background var(--transition), transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .list-item:hover {
+      background: var(--red-50);
+      border-color: rgba(220, 38, 38, 0.28);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--red-100);
+      color: var(--red-800);
+    }
+
+    .badge-green {
+      background: var(--green-100);
+      color: var(--green-600);
+    }
+
+    .badge-timer {
+      background: #111827;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      padding: 6px 13px;
+    }
+
+    /* Student Panel Specific */
+    .student-profile-banner {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.22), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(127, 29, 29, 0.45), transparent 50%),
+        linear-gradient(135deg, #f43f5e 0%, #dc2626 52%, #881337 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 114px;
+      height: 114px;
+      margin: 0 auto 14px;
+    }
+
+    .avatar-circle {
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--white);
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pencil-btn {
+      position: absolute;
+      right: -2px;
+      bottom: 2px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      background: var(--white);
+      color: var(--red-700);
+      font-size: 16px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .pencil-btn:hover { transform: scale(1.1) rotate(8deg); background: var(--red-50); }
+
+    .student-fullname {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .student-meta {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      margin-top: 8px;
+    }
+
+    .homework-hero-panel {
+      background:
+        radial-gradient(circle at 92% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
+        linear-gradient(135deg, #e11d48 0%, #b91c1c 55%, #7f1d1d 100%);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), background 0.45s ease;
+      margin-bottom: 22px;
+    }
+
+    .homework-hero-panel.passed-80 {
+      background:
+        radial-gradient(circle at 92% 20%, rgba(255, 255, 255, 0.22), transparent 40%),
+        linear-gradient(135deg, #22c55e 0%, #16a34a 55%, #14532d 100%) !important;
+      box-shadow: 0 16px 34px rgba(22, 163, 74, 0.32);
+    }
+
+    .homework-hero-panel:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+    .hw-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hw-main-label {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+      margin-top: 14px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), #ffffff);
+      border-radius: var(--radius-full);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--white);
+      border: 1.5px solid rgba(220, 38, 38, 0.14);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-xs);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .skill-row:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+    .skill-row.completed {
+      border-color: #86efac;
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    }
+
+    .classmates-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(220, 38, 38, 0.14);
+      background: var(--white);
+      box-shadow: var(--shadow-xs);
+    }
+
+    table.roster-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.roster-table th {
+      background: linear-gradient(180deg, #fff5f5, #fee2e2);
+      color: var(--red-900);
+      font-weight: 800;
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(220, 38, 38, 0.15);
+    }
+
+    table.roster-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(220, 38, 38, 0.07);
+      vertical-align: middle;
+    }
+
+    table.roster-table tbody tr:hover { background: #fffafa; }
+
+    .mini-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red-100), #ffe4e6);
+      color: var(--red-700);
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(220, 38, 38, 0.16);
+    }
+
+    .mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pct-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+      font-size: 12px;
+      background: var(--red-100);
+      color: var(--red-800);
+    }
+
+    .pct-pill.high { background: var(--green-100); color: var(--green-600); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(220, 38, 38, 0.15);
+      padding: 26px;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.28);
+    }
+
+    .modal-card.modal-wide {
+      max-width: 1040px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(220, 38, 38, 0.1);
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink-900);
+      letter-spacing: -0.02em;
+    }
+
+    .close-x {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(220, 38, 38, 0.16);
+      background: var(--red-50);
+      color: var(--red-700);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .close-x:hover { background: var(--red-100); transform: rotate(90deg); }
+
+    /* Split CDI Reading / Listening Workspace */
+    .cdi-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .cdi-passage-pane {
+      background: #fafafa;
+      border: 1px solid rgba(220, 38, 38, 0.14);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      max-height: 60vh;
+      overflow-y: auto;
+      line-height: 1.75;
+      font-size: 14.5px;
+      color: var(--ink-900);
+    }
+
+    .cdi-questions-pane {
+      background: var(--white);
+      border: 1px solid rgba(220, 38, 38, 0.14);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .cdi-audio-bar {
+      background: linear-gradient(135deg, #1f2937, #111827);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cdi-audio-bar audio {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+    }
+
+    /* Vocabulary Flashcards & Quiz */
+    .vocab-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--red-50);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .vocab-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-700);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vocab-tab-btn.active {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+    }
+
+    .flashcard-stage {
+      background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
+      border: 2px solid rgba(220, 38, 38, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .flashcard-word {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--red-800);
+      letter-spacing: -0.02em;
+    }
+
+    .flashcard-meaning {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-900);
+      background: var(--red-50);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(220, 38, 38, 0.16);
+    }
+
+    .flashcard-example {
+      font-size: 14px;
+      color: var(--ink-500);
+      font-style: italic;
+      max-width: 480px;
+    }
+
+    .quiz-word-box {
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      color: var(--ink-900);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--red-500);
+      background: var(--red-50);
+      transform: translateX(3px);
+    }
+
+    .quiz-option-btn.opt-correct {
+      border-color: var(--green-600);
+      background: var(--green-100);
+      color: #14532d;
+    }
+
+    .quiz-option-btn.opt-wrong {
+      border-color: var(--red-600);
+      background: var(--red-100);
+      color: var(--red-900);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      right: 18px;
+      bottom: 84px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-left: 5px solid var(--red-600);
+      border-top: 1px solid rgba(220, 38, 38, 0.14);
+      border-right: 1px solid rgba(220, 38, 38, 0.14);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      box-shadow: var(--shadow-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      animation: fadeUp 0.28s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-500);
+      font-size: 14px;
+      font-weight: 500;
+      background: #fafafa;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed rgba(220, 38, 38, 0.2);
+    }
+
+    .vocab-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #ffffff, #fff9f9);
+      border: 1px solid rgba(220, 38, 38, 0.12);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .vocab-en { font-weight: 800; color: var(--red-800); font-size: 15px; }
+    .vocab-uz { font-weight: 700; color: var(--ink-700); font-size: 13.5px; margin-top: 2px; }
+    .vocab-ex { font-size: 13px; color: var(--ink-500); font-style: italic; margin-top: 4px; }
+
+    .audio-rec-box {
+      background: linear-gradient(135deg, #fff5f5, #fef2f2);
+      border: 1px solid rgba(220, 38, 38, 0.18);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    /* Google Sign In */
+    .auth-divider { display:flex; align-items:center; gap:12px; margin:20px 0 16px; color:var(--ink-500); font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; }
+    .auth-divider::before, .auth-divider::after { content:""; flex:1; height:1px; background:linear-gradient(90deg, transparent, #fecaca, transparent); }
+    .btn-google { width:100%; display:flex; align-items:center; justify-content:center; gap:11px; padding:13px 16px; border-radius:var(--radius-sm); border:1.5px solid #e5e7eb; background:#ffffff; color:#1f2937; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; box-shadow:var(--shadow-xs); transition:box-shadow .22s, background .22s, border-color .22s, transform .22s; }
+    .btn-google:hover { background:#f9fafb; border-color:#d1d5db; transform:translateY(-1px); box-shadow:0 8px 20px rgba(15,23,42,.08); }
+    .btn-google:active { transform:translateY(1px); }
+    .btn-google svg { width:20px; height:20px; flex:none; }
+
+    /* Bottom Navigation & Marks Grid */
+    .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(540px, calc(100% - 24px));z-index:45;display:flex;background:rgba(255,255,255,0.9);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(220,38,38,0.16);border-radius:22px;padding:7px 8px;gap:4px;box-shadow:0 16px 40px rgba(15,23,42,0.14), 0 4px 12px rgba(153,27,27,0.08)}
+    .bnav button{flex:1;border:0;background:none;font:inherit;font-size:11.5px;font-weight:700;color:var(--ink-500);display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border-radius:15px;cursor:pointer;transition:all .22s ease}
+    .bnav button:hover{color:var(--red-700);background:rgba(254,226,226,0.45)}
+    .bnav .ic{font-size:20px;line-height:1}
+    .bnav button.on{color:var(--white);background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 6px 14px rgba(220,38,38,0.28)}
+    body.has-nav .container{padding-bottom:112px}
+    .mk-wrap{background:linear-gradient(180deg,#181920 0%,#121318 100%);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:16px;color:#f3f4f6;box-shadow:0 18px 40px rgba(15,23,42,0.22)}
+    .mk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+    .mk-tg{display:flex;background:#252730;border-radius:999px;padding:4px;border:1px solid rgba(255,255,255,0.06)}
+    .mk-tg button{border:0;background:none;color:#9ca3af;padding:6px 15px;border-radius:999px;font-weight:800;cursor:pointer;transition:all .2s}
+    .mk-tg button.on{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;box-shadow:0 4px 12px rgba(34,197,94,0.35)}
+    .mk-scroll{overflow:auto;max-height:68vh;border-radius:12px}
+    .mk-tbl{border-collapse:separate;border-spacing:0;min-width:100%}
+    .mk-tbl th,.mk-tbl td{padding:8px 10px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.07);border-right:1px solid rgba(255,255,255,0.07);white-space:nowrap}
+    .mk-tbl th{font-size:11.5px;font-weight:700;color:#d1d5db;background:#22242c;position:sticky;top:0;z-index:2}
+    .mk-tbl .mk-name{position:sticky;left:0;z-index:3;background:#16171d;text-align:left;min-width:160px;max-width:190px;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+    .mk-tbl th.mk-name{z-index:4;background:#22242c}
+    .mk-name.me{box-shadow:inset 3px 0 #f59e0b}
+    .mk-c{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,0.25)}
+    .mk-g{background:linear-gradient(135deg,#22c55e,#16a34a)}.mk-r{background:linear-gradient(135deg,#f43f5e,#be123c)}.mk-y{background:linear-gradient(135deg,#f59e0b,#d97706)}
+    .mk-name .mini-avatar{display:inline-grid;vertical-align:middle;margin-right:8px}
+
+    @media (max-width: 768px) {
+      .cdi-split { grid-template-columns: 1fr; }
+      .cdi-passage-pane, .cdi-questions-pane { max-height: none; }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; border-radius: 22px; }
+      .auth-wrapper { margin: 18px auto; }
+      .student-profile-banner { padding: 26px 16px; }
+      .bnav { bottom: 10px; width: calc(100% - 18px); border-radius: 18px; }
+    }
+
+    /* ===== Added: medium modal, vocabulary rows, vocab menu, CDI runner ===== */
+    .modal-card.modal-mid { max-width: 880px; }
+
+    .vrow-head, .vrow {
+      display: grid;
+      grid-template-columns: 28px 1fr 1.4fr 1fr 36px;
+      gap: 8px;
+      align-items: center;
+    }
+    .vrow-head {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-500);
+      margin-bottom: 6px;
+    }
+    .vrow { margin-bottom: 8px; }
+    .vrow .vn { font-size: 12px; font-weight: 800; color: var(--red-700); text-align: center; }
+    .vrow input { width: 100%; min-width: 0; }
+    .vrow .vx {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(220,38,38,0.2);
+      background: var(--red-50); color: var(--red-700); font-weight: 800; cursor: pointer;
+    }
+    .vrow .vx:hover { background: var(--red-100); }
+    .vrows-wrap { max-height: 46vh; overflow-y: auto; padding-right: 4px; }
+    @media (max-width: 700px) {
+      .vrow-head { display: none; }
+      .vrow { grid-template-columns: 24px 1fr 1fr 36px; }
+      .vrow .v-ex { grid-column: 2 / 4; }
+    }
+
+    .vocab-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .vocab-menu-card {
+      display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+      padding: 30px 18px; border-radius: var(--radius-md); border: 2px solid rgba(220,38,38,0.18);
+      background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%); cursor: pointer; font-family: inherit;
+      color: var(--ink-900); transition: all 0.2s ease;
+    }
+    .vocab-menu-card:hover { border-color: var(--red-500); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .vocab-menu-card .vm-ic { font-size: 38px; }
+    .vocab-menu-card strong { font-size: 18px; color: var(--red-800); }
+    .vocab-menu-card span.vm-sub { font-size: 13px; color: var(--ink-500); }
+    @media (max-width: 520px) { .vocab-menu { grid-template-columns: 1fr; } }
+
+    .fc-progress { height: 6px; border-radius: 99px; background: var(--red-100); overflow: hidden; margin-bottom: 8px; }
+    .fc-progress > div { height: 100%; background: linear-gradient(90deg, #ef4444, #b91c1c); transition: width 0.3s ease; }
+    .fc-count { font-size: 13px; font-weight: 700; color: var(--ink-500); margin-bottom: 10px; }
+    .fc-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-500); }
+    .file-note { font-size: 12px; color: var(--ink-500); margin-top: 6px; }
+
+    .cdi-runner { position: fixed; inset: 0; z-index: 70; background: #fff; display: flex; flex-direction: column; }
+    .cdi-runner-bar {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff;
+      border-bottom: 1px solid rgba(220,38,38,0.15); flex-wrap: wrap;
+    }
+    .cdi-runner-title {
+      flex: 1; min-width: 140px; font-weight: 800; color: var(--red-800); font-size: 15px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .cdi-runner-info { padding: 8px 14px; font-size: 12.5px; background: var(--red-50); color: var(--ink-700); border-bottom: 1px solid var(--border-soft); }
+    .cdi-runner-info.ok { background: var(--green-50); color: #14532d; }
+    .cdi-runner-audio { padding: 8px 14px; background: #111827; color: #fff; }
+    .cdi-runner-audio audio { width: 100%; height: 38px; }
+    .cdi-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="handleBrandClick()">
+        <div class="brand-logo">E</div>
+        <div>
+          <div class="brand-title">EduSky LMS</div>
+          <div class="brand-sub">English Learning Platform</div>
+        </div>
+      </div>
+      <div class="top-actions" id="topActions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STEP 1: Gmail + Password Login -->
+    <section id="loginStep1" class="card auth-wrapper">
+      <div class="auth-badge">✉</div>
+      <h1 class="auth-title">Sign In</h1>
+      <p class="auth-desc">Enter your Gmail address and password to continue</p>
+      <form id="credForm">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Gmail Address</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="name@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Continue</button>
+      </form>
+      <div class="auth-divider">or</div>
+      <button type="button" class="btn-google" id="googleSignInBtn" onclick="googleSignIn()">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Continue with Google</span>
+      </button>
+    </section>
+
+    <!-- STEP 2: 6-Digit Gmail Verification Code -->
+    <section id="loginStep2" class="card auth-wrapper hidden">
+      <div class="auth-badge">🔐</div>
+      <h2 class="auth-title">Gmail Verification Code</h2>
+      <p class="auth-desc" id="otpSentInfo">Enter the 6-digit code sent to your Gmail</p>
+      <div class="otp-box">
+        <div style="font-size: 12px; color: var(--ink-500); font-weight: 700;">VERIFICATION CODE</div>
+        <div class="otp-code" id="generatedOtpDisplay">000000</div>
+        <div style="font-size: 11.5px; color: var(--ink-500);">Enter this code below to verify your account</div>
+      </div>
+      <form id="otpForm">
+        <div class="form-group">
+          <label class="form-label" for="otpInput">6-Digit Code</label>
+          <input type="text" id="otpInput" class="form-input" maxlength="6" pattern="[0-9]{6}" placeholder="123456" required />
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn btn-soft" style="flex: 1;" onclick="backToStep1()">Back</button>
+          <button type="submit" class="btn btn-primary" style="flex: 2;">Verify</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 3: Role Selection -->
+    <section id="roleSelectView" class="card auth-wrapper hidden" style="max-width: 560px;">
+      <div class="auth-badge">🎓</div>
+      <h2 class="auth-title">Are you a Teacher or a Student?</h2>
+      <p class="auth-desc">Choose your role to continue</p>
+      <div class="role-grid">
+        <div class="role-card" onclick="chooseRole('teacher')">
+          <div class="role-icon">👨‍🏫</div>
+          <div style="font-size: 18px; font-weight: 800; color: var(--red-800);">Teacher</div>
+          <div style="font-size: 13px; color: var(--ink-500); margin-top: 6px;">Manage groups, assignments & grades</div>
+        </div>
+        <div class="role-card" onclick="chooseRole('student')">
+          <div class="role-icon">🎒</div>
+          <div style="font-size: 18px; font-weight: 800; color: var(--red-800);">Student</div>
+          <div style="font-size: 13px; color: var(--ink-500); margin-top: 6px;">Complete homework, tests & vocabulary</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHER ONBOARDING -->
+    <section id="teacherOnboarding" class="card auth-wrapper hidden">
+      <div class="auth-badge">📋</div>
+      <h2 class="auth-title">Teacher Profile</h2>
+      <p class="auth-desc">Enter your full name. Your dashboard opens once the Admin approves.</p>
+      <form id="teacherRegForm">
+        <div class="form-group">
+          <label class="form-label" for="teacherFullName">Full Name</label>
+          <input type="text" id="teacherFullName" class="form-input" placeholder="e.g. John Smith" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request to Admin</button>
+      </form>
+      <div id="teacherPendingBox" class="otp-box hidden" style="margin-top: 18px;">
+        <div style="font-weight: 800; color: var(--red-800); margin-bottom: 6px;">Waiting for Admin Approval</div>
+        <div style="font-size: 13px; color: var(--ink-700);">
+          Your access request is pending in the Admin Panel. Your dashboard will unlock automatically once approved.
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT ONBOARDING -->
+    <section id="studentOnboarding" class="card auth-wrapper hidden" style="max-width: 540px;">
+      <div class="auth-badge">🧭</div>
+      <h2 class="auth-title">Student Profile & Group</h2>
+      <p class="auth-desc">Enter your full name, choose your teacher and group</p>
+      <form id="studentRegForm">
+        <div class="form-group">
+          <label class="form-label" for="studentFullName">Full Name</label>
+          <input type="text" id="studentFullName" class="form-input" placeholder="e.g. Emma Watson" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="selectTeacherForStudent">Select Teacher</label>
+          <select id="selectTeacherForStudent" class="form-select" onchange="populateGroupsForStudent()" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="selectGroupForStudent">Select Group</label>
+          <select id="selectGroupForStudent" class="form-select" required></select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Join Request</button>
+      </form>
+      <div id="studentPendingBox" class="otp-box hidden" style="margin-top: 18px;">
+        <div style="font-weight: 800; color: var(--red-800); margin-bottom: 6px;">Waiting for Teacher Approval</div>
+        <div style="font-size: 13px; color: var(--ink-700);">
+          Your group join request has been sent to your teacher. Your dashboard will open automatically once approved.
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPER / ADMIN PANEL -->
+    <section id="developerPanel" class="card hidden">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Admin Panel</h2>
+          <p class="panel-sub">Teacher access requests and active teachers list</p>
+        </div>
+        <span class="badge">Admin: bahodirovmavlonbek88@gmail.com</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="sub-card">
+          <h3 style="font-size: 17px; font-weight: 800; color: var(--red-800); margin-bottom: 12px;">
+            Access Requests (OK / NO)
+          </h3>
+          <div id="devPendingRequests"></div>
+        </div>
+
+        <div class="sub-card">
+          <h3 style="font-size: 17px; font-weight: 800; color: var(--red-800); margin-bottom: 12px;">
+            Approved Teachers
+          </h3>
+          <div id="devApprovedTeachers"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHER PANEL -->
+    <section id="teacherPanel" class="card hidden">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="teacherWelcomeTitle">Teacher Dashboard</h2>
+          <p class="panel-sub">Create groups, approve students, and assign Reading, Listening, Vocabulary & tasks</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-soft btn-sm" onclick="openCreateGroupModal()">+ New Group</button>
+          <button class="btn btn-primary btn-sm" onclick="openAddHomeworkModal()">+ Add Assignment</button>
+        </div>
+      </div>
+
+      <div data-ttab="home" class="sub-card">
+        <h3 style="font-size: 17px; font-weight: 800; color: var(--red-800);">My Groups</h3>
+        <p class="panel-sub" style="margin: 2px 0 12px;">Select a group to view student progress and assignments</p>
+        <div id="teacherGroupsList"></div>
+      </div>
+
+      <div data-ttab="requests" class="sub-card hidden">
+        <h3 style="font-size: 17px; font-weight: 800; color: var(--red-800);">Group Join Requests</h3>
+        <div id="teacherJoinRequests" style="margin-top: 10px;"></div>
+      </div>
+
+      <div data-ttab="students" class="sub-card hidden">
+        <h3 style="font-size: 17px; font-weight: 800; color: var(--red-800);" class="tgt"></h3>
+        <p class="panel-sub" style="margin: 2px 0 12px;">Click a student row or cell to inspect their first submitted score, time taken & answers</p>
+        <select id="teacherRosterGroupSelect" class="hidden"></select>
+        <div id="teacherRosterContainer"></div>
+      </div>
+
+      <div data-ttab="homework" class="sub-card hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+          <h3 style="font-size: 17px; font-weight: 800; color: var(--red-800);" class="tgt"></h3>
+          <button class="btn btn-primary btn-sm" onclick="openAddHomeworkModal()">+ Add Assignment</button>
+        </div>
+        <div id="teacherHomeworkList"></div>
+      </div>
+    </section>
+
+    <!-- STUDENT PANEL -->
+    <section id="studentPanel" class="hidden">
+      <div class="student-profile-banner" data-stab="home">
+        <div class="avatar-wrap">
+          <div class="avatar-circle" id="studentAvatarCircle">S</div>
+          <button type="button" class="pencil-btn" title="Change Profile Photo" onclick="document.getElementById('avatarFileInput').click()">✎</button>
+          <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleStudentAvatarChange(event)" />
+        </div>
+        <div class="student-fullname" id="studentDisplayName">Full Name</div>
+        <div class="student-meta" id="studentDisplayGroupInfo">Group • Teacher</div>
+      </div>
+
+      <div id="studentHomeworkHero" class="homework-hero-panel" data-stab="home" onclick="showStudentTab('homework')">
+        <div class="hw-top-row">
+          <span id="studentHwPercent">0%</span>
+          <span id="studentHwDate">28.11.2026</span>
+        </div>
+        <div class="hw-main-label">Homework</div>
+        <div style="font-size: 12.5px; opacity: 0.92; margin-top: 4px;" id="studentHwHint">
+          Tap to open CDI Reading, Listening, Speaking, Writing & Vocabulary tasks (Turns green at 80%+)
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="studentHwBar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="studentHomeworkDetails" class="card hidden" data-stab="homework" style="margin-bottom: 20px;">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" style="font-size: 19px;">All Assignments</h3>
+            <p class="panel-sub">Open any assignment below — your first submission & completion time are recorded</p>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="showStudentTab('home')">Back</button>
+        </div>
+        <div id="studentAllAssignmentsList"></div>
+      </div>
+
+      <div class="card" data-stab="home">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title" style="font-size: 19px;">Group Leaderboard</h3>
+            <p class="panel-sub">Track completion progress across your classmates</p>
+          </div>
+        </div>
+        <div id="studentClassmatesList"></div>
+      </div>
+
+      <div class="card hidden" data-stab="practice">
+        <h3 class="panel-title" style="font-size: 19px; margin-bottom: 4px;">Vocabulary Practice</h3>
+        <p class="panel-sub" style="margin-bottom: 14px;">Study Flashcards or take the Vocabulary Quiz</p>
+        <div id="spPractice"></div>
+      </div>
+
+      <div class="card hidden" data-stab="progress">
+        <h3 class="panel-title" style="font-size: 19px; margin-bottom: 12px;">My Progress</h3>
+        <div id="spProgress"></div>
+      </div>
+
+      <div class="card hidden" data-stab="more">
+        <h3 class="panel-title" style="font-size: 19px; margin-bottom: 4px;">Assignments Scoreboard</h3>
+        <p class="panel-sub" style="margin-bottom: 12px;">Green — completed, Red — pending</p>
+        <div id="spMore"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="handleBackdropClick(event)">
+    <div class="modal-card" id="modalCardBox" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">Window</h3>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="modalHeaderTimer" class="badge badge-timer hidden">⏱ 00:00</span>
+          <button type="button" class="close-x" onclick="closeModal()">✕</button>
+        </div>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN CDI TEST RUNNER -->
+  <div id="cdiRunner" class="cdi-runner hidden">
+    <div class="cdi-runner-bar">
+      <div class="cdi-runner-title" id="cdiRunnerTitle">CDI Test</div>
+      <span class="badge badge-timer" id="cdiRunnerTimer">⏱ 00:00</span>
+      <button type="button" class="btn btn-success btn-sm" id="cdiFinishBtn" onclick="finishCdiTask()">Finish &amp; Save</button>
+      <button type="button" class="close-x" onclick="closeCdiRunner()" title="Close">✕</button>
+    </div>
+    <div class="cdi-runner-info" id="cdiRunnerInfo"></div>
+    <div class="cdi-runner-audio hidden" id="cdiRunnerAudio">
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">🎧 Listening audio</div>
+      <audio id="cdiRunnerAudioEl" controls preload="auto"></audio>
+    </div>
+    <iframe id="cdiFrame" class="cdi-frame" title="CDI test"
+      sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups allow-downloads"
+      allow="autoplay; microphone"></iframe>
+  </div>
+
+  <nav id="bnav" class="bnav hidden"></nav>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    const DEV_EMAIL = "bahodirovmavlonbek88@gmail.com";
+    const DEV_PASS = "20mavlonbek0009";
+    const STORAGE_KEY = "edusky_lms_red_v3";
+    const CLOUD_SYNC_URL = "https://edusky-lms-default-rtdb.firebaseio.com/edusky.json";
+    let cloudPushing = false;
+    let cloudPushAgain = false;
+    const BROADCAST_CHANNEL_NAME = "edusky_lms_cross_tab_v3";
+    const bcChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(BROADCAST_CHANNEL_NAME) : null;
+
+    function defaultState() {
+      return {
+        teachers: [],
+        groups: [],
+        students: [],
+        homeworks: [],
+        devEntryRequests: [],
+        studentJoinRequests: [],
+        deletedHw: []
+      };
+    }
+
+    let db = loadDB();
+    let session = {
+      email: "",
+      password: "",
+      otp: "",
+      otpVerified: false,
+      role: null,
+      userId: null,
+      isDeveloper: false
+    };
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          updatedAt: parsed.updatedAt || 0
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function mergeDBStates(localState, remoteState) {
+      if (!remoteState) return localState;
+      const merged = {
+        teachers: [...(localState.teachers || [])],
+        groups: [...(localState.groups || [])],
+        students: [...(localState.students || [])],
+        homeworks: [...(localState.homeworks || [])],
+        devEntryRequests: [...(localState.devEntryRequests || [])],
+        studentJoinRequests: [...(localState.studentJoinRequests || [])],
+        updatedAt: Math.max(localState.updatedAt || 0, remoteState.updatedAt || 0)
+      };
+
+      const mergeById = (arr, incomingArr, resolver) => {
+        const map = new Map(arr.map(item => [item.id, item]));
+        for (const item of (incomingArr || [])) {
+          if (!item || !item.id) continue;
+          if (!map.has(item.id)) {
+            map.set(item.id, item);
+          } else if (resolver) {
+            map.set(item.id, resolver(map.get(item.id), item));
+          }
+        }
+        return Array.from(map.values());
+      };
+
+      const statusPriority = { pending: 1, approved: 2, rejected: 2 };
+      const resolveStatusItem = (a, b) => {
+        const pa = statusPriority[a.status] || 0;
+        const pb = statusPriority[b.status] || 0;
+        if (pb > pa) return { ...a, ...b };
+        return { ...b, ...a };
+      };
+
+      merged.devEntryRequests = mergeById(merged.devEntryRequests, remoteState.devEntryRequests, resolveStatusItem);
+      merged.studentJoinRequests = mergeById(merged.studentJoinRequests, remoteState.studentJoinRequests, resolveStatusItem);
+      merged.teachers = mergeById(merged.teachers, remoteState.teachers, (a, b) => ({ ...a, ...b, approved: Boolean(a.approved || b.approved) }));
+      merged.groups = mergeById(merged.groups, remoteState.groups, (a, b) => ({ ...a, ...b }));
+      merged.students = mergeById(merged.students, remoteState.students, (a, b) => {
+        // First submission wins for any key
+        const mergedSubs = { ...(b.submissions || {}), ...(a.submissions || {}) };
+        for (const k of Object.keys(b.submissions || {})) {
+          if (!a.submissions || !a.submissions[k]) {
+            mergedSubs[k] = b.submissions[k];
+          }
+        }
+        return {
+          ...a,
+          ...b,
+          approved: Boolean(a.approved || b.approved),
+          avatar: b.avatar || a.avatar || "",
+          completedSkills: Array.from(new Set([...(a.completedSkills || []), ...(b.completedSkills || [])])),
+          timers: (() => {
+            const t = { ...(b.timers || {}) };
+            for (const k of Object.keys(a.timers || {})) t[k] = Math.max(t[k] || 0, a.timers[k] || 0);
+            return t;
+          })(),
+          submissions: mergedSubs
+        };
+      });
+      merged.homeworks = mergeById(merged.homeworks, remoteState.homeworks, (a, b) => ({ ...a, ...b }));
+      merged.deletedHw = Array.from(new Set([...(localState.deletedHw || []), ...(remoteState.deletedHw || [])]));
+      merged.homeworks = merged.homeworks.filter(h => !merged.deletedHw.includes(h.id));
+
+      return merged;
+    }
+
+    async function pushCloudState() {
+      if (!CLOUD_SYNC_URL) return;
+      if (cloudPushing) { cloudPushAgain = true; return; }
+      cloudPushing = true;
+      try {
+        do {
+          cloudPushAgain = false;
+          let remote = null;
+          try {
+            const res = await fetch(CLOUD_SYNC_URL, { cache: "no-store" });
+            if (res.ok) remote = await res.json();
+          } catch {}
+          if (remote && typeof remote === "object") {
+            db = mergeDBStates(db, remote);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+          }
+          await fetch(CLOUD_SYNC_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(db)
+          });
+        } while (cloudPushAgain);
+      } catch {
+      } finally {
+        cloudPushing = false;
+      }
+    }
+
+    async function pullCloudState() {
+      if (!CLOUD_SYNC_URL || cloudPushing) return;
+      try {
+        const res = await fetch(CLOUD_SYNC_URL, { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && typeof remote === "object") {
+          const before = JSON.stringify(db);
+          db = mergeDBStates(db, remote);
+          if (JSON.stringify(db) !== before) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            syncLiveViews(true);
+            pushCloudState();
+          }
+        }
+      } catch {}
+    }
+
+    function saveDB() {
+      db.updatedAt = Date.now();
+      let serialized = "";
+      try {
+        serialized = JSON.stringify(db);
+        localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (err) {
+        console.warn("Local save failed (storage full?)", err);
+      }
+      if (bcChannel) {
+        try { bcChannel.postMessage({ type: "DB_UPDATED", updatedAt: db.updatedAt }); } catch {}
+      }
+      pushCloudState();
+      syncLiveViews(true);
+    }
+
+    // ===== LARGE FILE STORE =====
+    // Big files (CDI .html tests, audio, images, recordings) are NOT kept inside the main database
+    // (browser storage is limited to ~5 MB). They live in IndexedDB on this device and are also
+    // uploaded in small chunks to the cloud so students on other devices can open them.
+    const FILES_URL = "https://edusky-lms-default-rtdb.firebaseio.com/edusky_files";
+    const FILE_CHUNK = 900000;
+
+    const FileStore = (() => {
+      let dbPromise = null;
+      const inflight = new Map();
+
+      function idb() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          if (!window.indexedDB) { reject(new Error("IndexedDB unavailable")); return; }
+          const req = indexedDB.open("edusky_files_v1", 1);
+          req.onupgradeneeded = () => req.result.createObjectStore("blobs", { keyPath: "id" });
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        return dbPromise;
+      }
+      async function idbGet(id) {
+        try {
+          const d = await idb();
+          return await new Promise((res, rej) => {
+            const r = d.transaction("blobs").objectStore("blobs").get(id);
+            r.onsuccess = () => res(r.result || null);
+            r.onerror = () => rej(r.error);
+          });
+        } catch { return null; }
+      }
+      async function idbPut(rec) {
+        try {
+          const d = await idb();
+          await new Promise((res, rej) => {
+            const tx = d.transaction("blobs", "readwrite");
+            tx.objectStore("blobs").put(rec);
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej(tx.error);
+          });
+          return true;
+        } catch { return false; }
+      }
+      function blobToDataUrl(blob) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = () => rej(r.error);
+          r.readAsDataURL(blob);
+        });
+      }
+      async function runPool(count, limit, worker) {
+        const queue = Array.from({ length: count }, (_, i) => i);
+        const runners = Array.from({ length: Math.min(limit, count) }, async () => {
+          while (queue.length) await worker(queue.shift());
+        });
+        await Promise.all(runners);
+      }
+
+      async function put(id, blob, name, onProgress) {
+        const mime = blob.type || "application/octet-stream";
+        const local = await idbPut({ id, name, mime, blob });
+        let cloud = false;
+        try {
+          const dataUrl = await blobToDataUrl(blob);
+          const n = Math.max(1, Math.ceil(dataUrl.length / FILE_CHUNK));
+          let done = 0;
+          await runPool(n, 4, async i => {
+            const part = dataUrl.slice(i * FILE_CHUNK, (i + 1) * FILE_CHUNK);
+            const r = await fetch(`${FILES_URL}/${id}/c${i}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(part)
+            });
+            if (!r.ok) throw new Error("chunk upload failed");
+            done++;
+            if (onProgress) onProgress(done / n);
+          });
+          const m = await fetch(`${FILES_URL}/${id}/meta.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, mime, n, size: blob.size })
+          });
+          cloud = m.ok;
+        } catch { cloud = false; }
+        return { local, cloud };
+      }
+
+      async function get(id) {
+        const cached = await idbGet(id);
+        if (cached && cached.blob) return cached;
+        if (inflight.has(id)) return inflight.get(id);
+        const p = (async () => {
+          try {
+            const mr = await fetch(`${FILES_URL}/${id}/meta.json`, { cache: "no-store" });
+            if (!mr.ok) return null;
+            const meta = await mr.json();
+            if (!meta || !meta.n) return null;
+            const parts = new Array(meta.n);
+            await runPool(meta.n, 4, async i => {
+              const r = await fetch(`${FILES_URL}/${id}/c${i}.json`, { cache: "no-store" });
+              if (!r.ok) throw new Error("chunk download failed");
+              parts[i] = await r.json();
+            });
+            const blob = await (await fetch(parts.join(""))).blob();
+            const rec = { id, name: meta.name, mime: meta.mime, blob };
+            await idbPut(rec);
+            return rec;
+          } catch { return null; }
+        })();
+        inflight.set(id, p);
+        p.finally(() => inflight.delete(id));
+        return p;
+      }
+
+      async function remove(id) {
+        try { await fetch(`${FILES_URL}/${id}.json`, { method: "DELETE" }); } catch {}
+      }
+
+      return { put, get, remove };
+    })();
+
+    async function storeInputFile(inputId, onProgress) {
+      const el = document.getElementById(inputId);
+      if (!el || !el.files || !el.files[0]) return null;
+      const f = el.files[0];
+      const id = "f_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      const res = await FileStore.put(id, f, f.name, onProgress);
+      return { id, name: f.name, size: f.size, mime: f.type || "", _local: res.local, _cloud: res.cloud };
+    }
+
+    async function getFileBlob(ref) {
+      if (!ref) return null;
+      if (ref.dataUrl) {
+        try { return await (await fetch(ref.dataUrl)).blob(); } catch { return null; }
+      }
+      const rec = await FileStore.get(ref.id);
+      return rec ? rec.blob : null;
+    }
+
+    // HTML for an audio / image / download link that loads its file on demand
+    function fileTag(ref, kind) {
+      if (!ref) return "";
+      const nid = "fn_" + Math.random().toString(36).slice(2, 9);
+      const inline = !!ref.dataUrl;
+      const src = inline ? ` src="${ref.dataUrl}"` : ` data-fid="${escapeHtml(ref.id)}" data-note="${nid}"`;
+      const note = inline ? "" : `<div class="file-note" id="${nid}">Loading file…</div>`;
+      if (kind === "audio") return `<audio controls preload="metadata"${src} style="width:100%;"></audio>${note}`;
+      if (kind === "img") return `<img${src} alt="" style="max-width:100%;border-radius:10px;margin-top:8px;" />${note}`;
+      const href = inline ? ` href="${ref.dataUrl}"` : ` href="#" data-fid="${escapeHtml(ref.id)}" data-note="${nid}"`;
+      return `<a${href} download="${escapeHtml(ref.name)}" class="btn btn-soft btn-sm" style="margin-top:8px;">📎 Download ${escapeHtml(ref.name)}</a>${note}`;
+    }
+
+    async function hydrateFiles(root) {
+      if (!root) return;
+      const els = Array.from(root.querySelectorAll("[data-fid]"));
+      await Promise.all(els.map(async el => {
+        const note = el.dataset.note ? document.getElementById(el.dataset.note) : null;
+        try {
+          const rec = await FileStore.get(el.dataset.fid);
+          if (!rec) throw new Error("missing");
+          const url = URL.createObjectURL(rec.blob);
+          if (el.tagName === "A") {
+            el.href = url;
+            el.setAttribute("download", rec.name || "file");
+          } else {
+            el.src = url;
+          }
+          el.removeAttribute("data-fid");
+          if (note) note.remove();
+        } catch {
+          if (note) note.textContent = "⚠ This file could not be loaded. Check your connection or ask your teacher to upload it again.";
+        }
+      }));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 250);
+      }, 3600);
+    }
+
+    function hideAllViews() {
+      [
+        "loginStep1",
+        "loginStep2",
+        "roleSelectView",
+        "teacherOnboarding",
+        "studentOnboarding",
+        "developerPanel",
+        "teacherPanel",
+        "studentPanel"
+      ].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("bnav").classList.add("hidden");
+      document.body.classList.remove("has-nav");
+    }
+
+    // ===== Stay signed in after refresh =====
+    const SESSION_KEY = "edusky_session_v1";
+    function persistSession() {
+      try {
+        if (session.email && session.otpVerified) {
+          localStorage.setItem(SESSION_KEY, JSON.stringify({
+            email: session.email,
+            role: session.role,
+            userId: session.userId,
+            isDeveloper: !!session.isDeveloper
+          }));
+        } else {
+          localStorage.removeItem(SESSION_KEY);
+        }
+      } catch {}
+    }
+
+    function restoreSession() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch {}
+      if (!saved || !saved.email) return;
+      session = {
+        email: saved.email,
+        password: "",
+        otp: "",
+        otpVerified: true,
+        role: saved.role || null,
+        userId: saved.userId || null,
+        isDeveloper: !!saved.isDeveloper && saved.email === DEV_EMAIL
+      };
+      renderTopbar();
+      if (session.isDeveloper) { openDeveloperPanel(); return; }
+      if (session.role === "teacher") {
+        const t = db.teachers.find(x => x.email === session.email && x.approved);
+        if (t) { session.userId = t.id; openTeacherPanel(); return; }
+        chooseRole("teacher");
+        return;
+      }
+      if (session.role === "student") {
+        const stu = db.students.find(x => x.email === session.email && x.approved);
+        if (stu) { session.userId = stu.id; openStudentPanel(); return; }
+        chooseRole("student");
+        return;
+      }
+      hideAllViews();
+      document.getElementById("roleSelectView").classList.remove("hidden");
+    }
+
+    function renderTopbar() {
+      persistSession();
+      const actions = document.getElementById("topActions");
+      actions.innerHTML = "";
+      if (session.email && session.otpVerified) {
+        const pill = document.createElement("div");
+        pill.className = "user-pill";
+        pill.textContent = session.isDeveloper ? `Admin • ${session.email}` : session.email;
+        actions.appendChild(pill);
+
+        const outBtn = document.createElement("button");
+        outBtn.className = "btn btn-soft btn-sm";
+        outBtn.textContent = "Sign Out";
+        outBtn.onclick = logoutSession;
+        actions.appendChild(outBtn);
+      }
+    }
+
+    function logoutSession() {
+      session = { email: "", password: "", otp: "", otpVerified: false, role: null, userId: null, isDeveloper: false };
+      document.getElementById("loginEmail").value = "";
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("otpInput").value = "";
+      renderTopbar();
+      hideAllViews();
+      document.getElementById("loginStep1").classList.remove("hidden");
+    }
+
+    function handleBrandClick() {
+      if (!session.otpVerified) {
+        hideAllViews();
+        document.getElementById("loginStep1").classList.remove("hidden");
+      }
+    }
+
+    // Step 1: Gmail + Password
+    document.getElementById("credForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      if (!email.endsWith("@gmail.com")) {
+        showToast("Please enter a valid @gmail.com address.");
+        return;
+      }
+
+      if (email === DEV_EMAIL && password !== DEV_PASS) {
+        showToast("Incorrect Admin password!");
+        return;
+      }
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      session.email = email;
+      session.password = password;
+      session.otp = code;
+      session.otpVerified = false;
+      session.isDeveloper = (email === DEV_EMAIL && password === DEV_PASS);
+
+      document.getElementById("generatedOtpDisplay").textContent = code;
+      document.getElementById("otpSentInfo").textContent = `A 6-digit verification code was sent to ${email}`;
+      document.getElementById("otpInput").value = "";
+
+      hideAllViews();
+      document.getElementById("loginStep2").classList.remove("hidden");
+      showToast(`6-digit code sent to Gmail: ${code}`);
+    });
+
+    // Google Sign-In
+    const GOOGLE_CLIENT_ID = "";
+    let gsiReady = false;
+
+    function loadGsi() {
+      if (!GOOGLE_CLIENT_ID || document.getElementById("gsiScript")) return;
+      const sc = document.createElement("script");
+      sc.id = "gsiScript";
+      sc.src = "https://accounts.google.com/gsi/client";
+      sc.async = true;
+      sc.defer = true;
+      sc.onload = () => { gsiReady = true; };
+      document.head.appendChild(sc);
+    }
+    loadGsi();
+
+    function googleSignIn() {
+      if (!GOOGLE_CLIENT_ID) {
+        showToast("Google Client ID is not configured. Please sign in with Gmail & Password above.");
+        return;
+      }
+      if (!gsiReady || !window.google || !google.accounts || !google.accounts.oauth2) {
+        showToast("Google Sign-In is loading, please try again in a moment.");
+        return;
+      }
+      const client = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: "openid email profile",
+        prompt: "select_account",
+        callback: async (resp) => {
+          if (!resp || resp.error) {
+            showToast("Google Sign-In was cancelled.");
+            return;
+          }
+          try {
+            const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+              headers: { Authorization: "Bearer " + resp.access_token }
+            });
+            const info = await r.json();
+            if (!info.email) throw new Error("no email");
+            googleLoginSuccess(String(info.email).toLowerCase());
+          } catch {
+            showToast("Failed to retrieve Google account details.");
+          }
+        }
+      });
+      client.requestAccessToken({ prompt: "select_account" });
+    }
+
+    function googleLoginSuccess(email) {
+      if (!email.endsWith("@gmail.com")) {
+        showToast("Please choose a @gmail.com account.");
+        return;
+      }
+      session.email = email;
+      session.password = "";
+      session.otp = "";
+      session.otpVerified = true;
+      session.isDeveloper = (email === DEV_EMAIL);
+      renderTopbar();
+      if (session.isDeveloper) {
+        openDeveloperPanel();
+        return;
+      }
+      hideAllViews();
+      document.getElementById("roleSelectView").classList.remove("hidden");
+    }
+
+    function backToStep1() {
+      hideAllViews();
+      document.getElementById("loginStep1").classList.remove("hidden");
+    }
+
+    // Step 2: Verify 6-digit Gmail Code
+    document.getElementById("otpForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const entered = document.getElementById("otpInput").value.trim();
+      if (entered !== session.otp) {
+        showToast("Invalid code! Enter the 6-digit code shown above.");
+        return;
+      }
+
+      session.otpVerified = true;
+      renderTopbar();
+
+      if (session.isDeveloper) {
+        openDeveloperPanel();
+        return;
+      }
+
+      hideAllViews();
+      document.getElementById("roleSelectView").classList.remove("hidden");
+    });
+
+    // Step 3: Role Selection
+    function chooseRole(role) {
+      session.role = role;
+      hideAllViews();
+
+      if (role === "teacher") {
+        const existing = db.teachers.find(t => t.email === session.email);
+        if (existing && existing.approved) {
+          session.userId = existing.id;
+          notifyDeveloperTeacherEntering(existing);
+          openTeacherPanel();
+          return;
+        }
+        document.getElementById("teacherOnboarding").classList.remove("hidden");
+        if (existing) {
+          document.getElementById("teacherFullName").value = existing.name;
+          document.getElementById("teacherPendingBox").classList.remove("hidden");
+        } else {
+          document.getElementById("teacherPendingBox").classList.add("hidden");
+        }
+      } else {
+        const existingStudent = db.students.find(s => s.email === session.email);
+        if (existingStudent && existingStudent.approved) {
+          session.userId = existingStudent.id;
+          openStudentPanel();
+          return;
+        }
+        populateTeachersForStudent();
+        document.getElementById("studentOnboarding").classList.remove("hidden");
+        const pendingReq = db.studentJoinRequests.find(r => r.email === session.email && r.status === "pending");
+        if (pendingReq || existingStudent) {
+          document.getElementById("studentPendingBox").classList.remove("hidden");
+        } else {
+          document.getElementById("studentPendingBox").classList.add("hidden");
+        }
+      }
+    }
+
+    // Teacher Registration
+    document.getElementById("teacherRegForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const fullName = document.getElementById("teacherFullName").value.trim();
+      if (!fullName) return;
+
+      let req = db.devEntryRequests.find(r => r.email === session.email);
+      if (!req) {
+        req = {
+          id: "req_" + Date.now(),
+          name: fullName,
+          email: session.email,
+          type: "new_registration",
+          status: "pending",
+          createdAt: new Date().toLocaleTimeString()
+        };
+        db.devEntryRequests.push(req);
+      } else {
+        req.name = fullName;
+        req.status = "pending";
+      }
+
+      saveDB();
+      document.getElementById("teacherPendingBox").classList.remove("hidden");
+      showToast(`Request sent to Admin: "${fullName}" wants to access the platform.`);
+    });
+
+    function notifyDeveloperTeacherEntering(teacher) {
+      const existingPending = db.devEntryRequests.find(
+        r => r.email === teacher.email && r.type === "site_entry" && r.status === "pending"
+      );
+      if (!existingPending) {
+        db.devEntryRequests.push({
+          id: "entry_" + Date.now(),
+          teacherId: teacher.id,
+          name: teacher.name,
+          email: teacher.email,
+          type: "site_entry",
+          status: "pending",
+          createdAt: new Date().toLocaleTimeString()
+        });
+        saveDB();
+      }
+      showToast(`Admin notified: "${teacher.name}" signed in.`);
+    }
+
+    // Admin Panel
+    function openDeveloperPanel() {
+      if (!session.isDeveloper) {
+        showToast("Access denied! Admin privileges required.");
+        return;
+      }
+      hideAllViews();
+      document.getElementById("developerPanel").classList.remove("hidden");
+      renderDeveloperPanel();
+    }
+
+    function renderDeveloperPanel() {
+      const reqContainer = document.getElementById("devPendingRequests");
+      const teachersContainer = document.getElementById("devApprovedTeachers");
+
+      const pending = db.devEntryRequests.filter(r => r.status === "pending");
+      if (pending.length === 0) {
+        reqContainer.innerHTML = `<div class="empty-state">No pending teacher access requests.</div>`;
+      } else {
+        reqContainer.innerHTML = pending.map(r => `
+          <div class="list-item">
+            <div>
+              <div style="font-weight: 800; color: var(--red-800);">${escapeHtml(r.name)}</div>
+              <div style="font-size: 12px; color: var(--ink-500);">${escapeHtml(r.email)} • ${r.type === "site_entry" ? "Sign-In Notification" : "New Teacher Request"}</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-success btn-sm" onclick="devDecideRequest('${r.id}', true)">OK</button>
+              <button class="btn btn-outline btn-sm" onclick="devDecideRequest('${r.id}', false)">NO</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (db.teachers.length === 0) {
+        teachersContainer.innerHTML = `<div class="empty-state">No approved teachers yet.</div>`;
+      } else {
+        teachersContainer.innerHTML = db.teachers.map(t => {
+          const studentCount = db.students.filter(s => s.teacherId === t.id && s.approved).length;
+          return `
+            <div class="list-item">
+              <div>
+                <div style="font-weight: 800; color: var(--red-800);">${escapeHtml(t.name)}</div>
+                <div style="font-size: 12px; color: var(--ink-500);">${escapeHtml(t.email)}</div>
+              </div>
+              <span class="badge">${studentCount} Students</span>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function devDecideRequest(reqId, allowed) {
+      const req = db.devEntryRequests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = allowed ? "approved" : "rejected";
+
+      if (allowed) {
+        let teacher = db.teachers.find(t => t.email === req.email);
+        if (!teacher) {
+          teacher = {
+            id: "tch_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+            name: req.name,
+            email: req.email,
+            approved: true
+          };
+          db.teachers.push(teacher);
+        } else {
+          teacher.name = req.name;
+          teacher.approved = true;
+        }
+        showToast(`"${req.name}" has been approved as a Teacher.`);
+      } else {
+        showToast(`Request from "${req.name}" was declined.`);
+      }
+      saveDB();
+    }
+
+    // Teacher Panel
+    function openTeacherPanel() {
+      const teacher = db.teachers.find(t => t.id === session.userId);
+      if (!teacher || !teacher.approved) return;
+      window._tg = "";
+      hideAllViews();
+      document.getElementById("teacherPanel").classList.remove("hidden");
+      document.getElementById("teacherWelcomeTitle").textContent = `${teacher.name} — Teacher Dashboard`;
+      showTeacherTab("home");
+    }
+
+    function renderTeacherPanel() {
+      const teacher = db.teachers.find(t => t.id === session.userId);
+      if (!teacher) return;
+
+      const myGroups = db.groups.filter(g => g.teacherId === teacher.id);
+      if (window._tg && !myGroups.some(g => g.id === window._tg)) window._tg = "";
+      const joinReqs = db.studentJoinRequests.filter(r => r.teacherId === teacher.id && r.status === "pending");
+
+      const reqBox = document.getElementById("teacherJoinRequests");
+      if (joinReqs.length === 0) {
+        reqBox.innerHTML = `<div class="empty-state">No new student join requests.</div>`;
+      } else {
+        reqBox.innerHTML = joinReqs.map(r => {
+          const grp = db.groups.find(g => g.id === r.groupId);
+          return `
+            <div class="list-item">
+              <div>
+                <div style="font-weight: 800; color: var(--red-800);">${escapeHtml(r.studentName)}</div>
+                <div style="font-size: 12px; color: var(--ink-500);">Wants to join "${escapeHtml(grp ? grp.name : "Group")}"</div>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn btn-success btn-sm" onclick="teacherDecideJoin('${r.id}', true)">OK</button>
+                <button class="btn btn-outline btn-sm" onclick="teacherDecideJoin('${r.id}', false)">NO</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      setHtml(document.getElementById("teacherGroupsList"), myGroups.length ? myGroups.map(g => {
+        const n = db.students.filter(s => s.groupId === g.id && s.approved).length;
+        return `<div class="list-item" style="cursor:pointer;" onclick="selectTeacherGroup('${g.id}')">
+          <div>
+            <div style="font-weight:800;color:var(--red-800);">${escapeHtml(g.name)}</div>
+            <div style="font-size:12px;color:var(--ink-500);">Click to open group →</div>
+          </div>
+          <span class="badge">${n} Students</span>
+        </div>`;
+      }).join("") : `<div class="empty-state">No groups created yet. Click "+ New Group" to start.</div>`);
+
+      const activeGroup = myGroups.find(x => x.id === window._tg);
+      document.querySelectorAll("#teacherPanel .tgt").forEach(e => e.textContent = activeGroup ? `Group: ${activeGroup.name}` : "");
+
+      const hw = db.homeworks.filter(h => h.teacherId === teacher.id && (!window._tg || h.groupId === window._tg));
+      setHtml(document.getElementById("teacherHomeworkList"), hw.length ? hw.map(h => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:800;color:var(--red-800);">${escapeHtml(h.title || hwLabel(h))} <span class="badge">${escapeHtml(hwLabel(h))}</span></div>
+            <div style="font-size:12px;color:var(--ink-500);">${escapeHtml(h.createdAt || "")}${h.words ? " • " + h.words.length + " words" : ""}${h.answerKey && h.answerKey.length ? " • " + h.answerKey.length + " questions" : ""}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="viewHomeworkDetail('${h.id}')">View</button>
+            <button class="btn btn-outline btn-sm" onclick="deleteHomework('${h.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty-state">No assignments in this group yet.</div>`);
+
+      setHtml(document.getElementById("teacherRosterContainer"), window._tg ? marksGrid(window._tg, null) : `<div class="empty-state">Select a group first.</div>`);
+    }
+
+    function teacherDecideJoin(reqId, ok) {
+      const req = db.studentJoinRequests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = ok ? "approved" : "rejected";
+
+      if (ok) {
+        let student = db.students.find(s => s.email === req.email);
+        if (!student) {
+          student = {
+            id: "std_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+            name: req.studentName,
+            email: req.email,
+            teacherId: req.teacherId,
+            groupId: req.groupId,
+            approved: true,
+            avatar: "",
+            completedSkills: [],
+            submissions: {}
+          };
+          db.students.push(student);
+        } else {
+          student.name = req.studentName;
+          student.teacherId = req.teacherId;
+          student.groupId = req.groupId;
+          student.approved = true;
+        }
+        showToast(`${req.studentName} has been admitted to the group.`);
+      } else {
+        showToast(`Join request from ${req.studentName} declined.`);
+      }
+      saveDB();
+    }
+
+    function openCreateGroupModal() {
+      openModal("Create New Group", `
+        <form onsubmit="submitCreateGroup(event)">
+          <div class="form-group">
+            <label class="form-label" for="newGroupName">Group Name</label>
+            <input type="text" id="newGroupName" class="form-input" placeholder="e.g. IELTS Intensive #1" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Create Group</button>
+        </form>
+      `);
+    }
+
+    function submitCreateGroup(e) {
+      e.preventDefault();
+      const name = document.getElementById("newGroupName").value.trim();
+      if (!name) return;
+      db.groups.push({
+        id: "grp_" + Date.now(),
+        teacherId: session.userId,
+        name
+      });
+      saveDB();
+      closeModal();
+      showToast(`Group "${name}" created.`);
+    }
+
+    function deleteHomework(id) {
+      const h = db.homeworks.find(x => x.id === id);
+      if (!h || !confirm(`Delete assignment "${h.title || hwLabel(h)}"?`)) return;
+      [h.htmlFile, h.audioFile, h.imageFile, h.anyFile].filter(r => r && r.id).forEach(r => FileStore.remove(r.id));
+      db.homeworks = db.homeworks.filter(x => x.id !== id);
+      db.deletedHw = [...(db.deletedHw || []), id];
+      saveDB();
+      renderTeacherPanel();
+      showToast("Assignment deleted.");
+    }
+
+    // Teacher Add Assignment Modal
+    function openAddHomeworkModal() {
+      const myGroups = db.groups.filter(g => g.teacherId === session.userId);
+      if (myGroups.length === 0) {
+        showToast("Please create at least one group first!");
+        return;
+      }
+
+      openModal("Add New Assignment", `
+        <form onsubmit="submitNewHomework(event)">
+          <div class="form-group">
+            <label class="form-label" for="hwGroupSelect">Select Group</label>
+            <select id="hwGroupSelect" class="form-select" required>
+              ${myGroups.map(g => `<option value="${g.id}" ${window._tg === g.id ? "selected" : ""}>${escapeHtml(g.name)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hwTypeSelect">Assignment Type</label>
+            <select id="hwTypeSelect" class="form-select" onchange="renderHwTypeFields()">
+              <option value="reading">CDI Reading</option>
+              <option value="listening">CDI Listening</option>
+              <option value="speaking">Speaking</option>
+              <option value="writing">Writing</option>
+              <option value="vocabulary">Vocabulary (New Words & Quiz)</option>
+              <option value="other">Other (Custom Title)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hwTitleInput">Assignment Title</label>
+            <input type="text" id="hwTitleInput" class="form-input" placeholder="e.g. Cambridge 18 Test 1 — Reading Passage 1" required />
+          </div>
+          <div id="hwDynamicFields"></div>
+          <div id="hwUploadStatus" style="font-size:13px;font-weight:700;color:var(--red-700);margin-top:8px;min-height:18px;"></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Publish Assignment</button>
+        </form>
+      `);
+      renderHwTypeFields();
+    }
+
+    const wm = w => (w && (w.meaning != null ? w.meaning : w.uz)) || "";
+
+    function renderHwTypeFields() {
+      const type = document.getElementById("hwTypeSelect").value;
+      const box = document.getElementById("hwDynamicFields");
+      const card = document.getElementById("modalCardBox");
+      if (card) card.classList.toggle("modal-mid", type === "vocabulary");
+
+      if (type === "reading" || type === "listening") {
+        const isL = type === "listening";
+        box.innerHTML = `
+          <div class="form-group">
+            <label class="form-label" for="hwHtmlFile">${isL ? "CDI Listening" : "CDI Reading"} Test File (.html)</label>
+            <input type="file" id="hwHtmlFile" class="form-input" accept=".html,.htm,text/html" required />
+            <div style="font-size:12px;color:var(--ink-500);margin-top:6px;">
+              Upload the complete CDI test page. Students open it exactly as it is, with a timer running.
+              Their result and completion time are saved automatically from their first attempt.
+            </div>
+          </div>
+          ${isL ? `
+          <div class="form-group">
+            <label class="form-label" for="hwAudioFile">Listening Audio (MP3 / WAV / M4A) — Optional</label>
+            <input type="file" id="hwAudioFile" class="form-input" accept="audio/*" />
+            <div style="font-size:12px;color:var(--ink-500);margin-top:6px;">
+              Upload the audio if it is not already inside the HTML file. It will be connected to the test automatically.
+            </div>
+          </div>` : ""}
+        `;
+      } else if (type === "speaking" || type === "writing") {
+        box.innerHTML = `
+          <div class="form-group">
+            <label class="form-label" for="hwTextArea">${type === "speaking" ? "Speaking Cue Card / Questions" : "Writing Task Prompt"}</label>
+            <textarea id="hwTextArea" class="form-textarea" style="min-height: 130px;" placeholder="${type === "speaking" ? "Describe a memorable journey you took. You should say..." : "Write an essay of at least 250 words discussing..."}" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hwImageFile">Chart / Visual Prompt Image (Optional)</label>
+            <input type="file" id="hwImageFile" class="form-input" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hwAnyFile">Reference File (Optional)</label>
+            <input type="file" id="hwAnyFile" class="form-input" />
+          </div>
+        `;
+      } else if (type === "vocabulary") {
+        box.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">Words — English word and its meaning, one pair per row</label>
+            <div class="vrow-head"><span>#</span><span>English word</span><span>Meaning</span><span>Example (optional)</span><span></span></div>
+            <div class="vrows-wrap" id="vocabRows"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="addVocabRow(true)">+ Add row</button>
+              <span id="vocabCount" style="align-self:center;font-size:12.5px;font-weight:700;color:var(--ink-500);"></span>
+            </div>
+            <details style="margin-top:12px;">
+              <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--red-800);">Paste many words at once</summary>
+              <textarea id="vocabBulk" class="form-textarea" style="min-height:110px;margin-top:8px;" placeholder="resilient - able to recover quickly&#10;benefit - an advantage&#10;one pair per line: word - meaning"></textarea>
+              <button type="button" class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="importVocabBulk()">Add pasted words to the rows</button>
+            </details>
+            <div style="font-size:12px;color:var(--ink-500);margin-top:8px;">
+              Students will memorize these with flashcards (Next button) and then take a multiple-choice quiz.
+            </div>
+          </div>
+        `;
+        for (let i = 0; i < 6; i++) addVocabRow(false);
+      } else {
+        box.innerHTML = `
+          <div class="form-group">
+            <label class="form-label" for="hwCustomName">Custom Category Name</label>
+            <input type="text" id="hwCustomName" class="form-input" placeholder="e.g. Grammar, Idioms, Mock Exam..." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hwTextArea">Instructions / Task Content</label>
+            <textarea id="hwTextArea" class="form-textarea" style="min-height: 130px;" placeholder="Enter full task instructions..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hwImageFile">Image (Optional)</label>
+            <input type="file" id="hwImageFile" class="form-input" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hwAnyFile">Attachment File (Optional)</label>
+            <input type="file" id="hwAnyFile" class="form-input" />
+          </div>
+        `;
+      }
+    }
+
+    // ----- Vocabulary rows (teacher) -----
+    function renumberVocabRows() {
+      const rows = document.querySelectorAll("#vocabRows .vrow");
+      rows.forEach((r, i) => { r.querySelector(".vn").textContent = i + 1; });
+      const filled = Array.from(rows).filter(r => {
+        const [a, b] = r.querySelectorAll("input");
+        return a.value.trim() && b.value.trim();
+      }).length;
+      const c = document.getElementById("vocabCount");
+      if (c) c.textContent = `${filled} word${filled === 1 ? "" : "s"} ready`;
+    }
+
+    function addVocabRow(focus) {
+      const wrap = document.getElementById("vocabRows");
+      if (!wrap) return null;
+      const row = document.createElement("div");
+      row.className = "vrow";
+      row.innerHTML = `
+        <span class="vn"></span>
+        <input type="text" class="form-input v-en" placeholder="English word" autocomplete="off" onkeydown="vocabKey(event, this)" oninput="renumberVocabRows()" />
+        <input type="text" class="form-input v-mn" placeholder="Meaning" autocomplete="off" onkeydown="vocabKey(event, this)" oninput="renumberVocabRows()" />
+        <input type="text" class="form-input v-ex" placeholder="Example sentence" autocomplete="off" onkeydown="vocabKey(event, this)" />
+        <button type="button" class="vx" title="Remove row" onclick="removeVocabRow(this)">✕</button>
+      `;
+      wrap.appendChild(row);
+      renumberVocabRows();
+      if (focus) {
+        row.querySelector("input").focus();
+        row.scrollIntoView({ block: "nearest" });
+      }
+      return row;
+    }
+
+    function removeVocabRow(btn) {
+      const rows = document.querySelectorAll("#vocabRows .vrow");
+      const row = btn.closest(".vrow");
+      if (rows.length <= 1) {
+        row.querySelectorAll("input").forEach(i => { i.value = ""; });
+      } else {
+        row.remove();
+      }
+      renumberVocabRows();
+    }
+
+    function vocabKey(e, el) {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const row = el.closest(".vrow");
+      const inputs = Array.from(row.querySelectorAll("input"));
+      const i = inputs.indexOf(el);
+      if (i === 0) { inputs[1].focus(); return; }
+      let next = row.nextElementSibling;
+      if (!next) next = addVocabRow(false);
+      next.querySelector("input").focus();
+      next.scrollIntoView({ block: "nearest" });
+    }
+
+    function importVocabBulk() {
+      const ta = document.getElementById("vocabBulk");
+      if (!ta) return;
+      const lines = ta.value.split("\n").map(l => l.trim()).filter(Boolean);
+      let added = 0, skipped = 0;
+      for (const line of lines) {
+        const m = line.match(/^(.+?)(?:\t+|\s+[-–—]\s+|\s*=\s*|\s*:\s+)(.+)$/);
+        if (!m) { skipped++; continue; }
+        let target = Array.from(document.querySelectorAll("#vocabRows .vrow")).find(r => {
+          const [a, b] = r.querySelectorAll("input");
+          return !a.value.trim() && !b.value.trim();
+        });
+        if (!target) target = addVocabRow(false);
+        const inp = target.querySelectorAll("input");
+        inp[0].value = m[1].trim();
+        inp[1].value = m[2].trim();
+        added++;
+      }
+      renumberVocabRows();
+      ta.value = "";
+      showToast(`${added} word${added === 1 ? "" : "s"} added${skipped ? ` • ${skipped} line(s) skipped (use "word - meaning")` : ""}.`);
+    }
+
+    function collectVocabRows() {
+      const words = [];
+      const problems = [];
+      document.querySelectorAll("#vocabRows .vrow").forEach((r, i) => {
+        const [a, b, c] = r.querySelectorAll("input");
+        const en = a.value.trim(), mn = b.value.trim(), ex = c.value.trim();
+        if (!en && !mn) return;
+        if (!en || !mn) { problems.push(i + 1); return; }
+        words.push({ en, meaning: mn, example: ex });
+      });
+      return { words, problems };
+    }
+
+    // ----- Publish assignment -----
+    async function submitNewHomework(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const status = document.getElementById("hwUploadStatus");
+      if (btn && btn.disabled) return;
+
+      const groupId = document.getElementById("hwGroupSelect").value;
+      const type = document.getElementById("hwTypeSelect").value;
+      const title = document.getElementById("hwTitleInput").value.trim();
+      const text = document.getElementById("hwTextArea")?.value.trim() || "";
+      const customName = type === "other" ? (document.getElementById("hwCustomName")?.value.trim() || "") : "";
+
+      if (type === "other" && !customName) {
+        showToast("Please enter a custom category name!");
+        return;
+      }
+
+      let words = [];
+      if (type === "vocabulary") {
+        const res = collectVocabRows();
+        if (res.problems.length) {
+          showToast(`Row ${res.problems.join(", ")}: please fill in both the word and its meaning.`);
+          return;
+        }
+        words = res.words;
+        if (words.length === 0) {
+          showToast("Please add at least one English word with its meaning!");
+          return;
+        }
+      }
+
+      if (type === "reading" || type === "listening") {
+        const f = document.getElementById("hwHtmlFile")?.files?.[0];
+        if (!f) { showToast("Please choose the CDI test .html file!"); return; }
+        if (!/\.html?$/i.test(f.name)) { showToast("The test file must be an .html file."); return; }
+      }
+
+      if (btn) btn.disabled = true;
+      const progress = label => p => { if (status) status.textContent = `${label} ${Math.round(p * 100)}%`; };
+      let htmlFile = null, audioFile = null, imageFile = null, anyFile = null;
+      try {
+        if (status) status.textContent = "Uploading…";
+        htmlFile = await storeInputFile("hwHtmlFile", progress("Uploading test file…"));
+        audioFile = await storeInputFile("hwAudioFile", progress("Uploading audio…"));
+        imageFile = await storeInputFile("hwImageFile", progress("Uploading image…"));
+        anyFile = await storeInputFile("hwAnyFile", progress("Uploading file…"));
+      } catch {
+        if (btn) btn.disabled = false;
+        if (status) status.textContent = "";
+        showToast("Upload failed. Please try again.");
+        return;
+      }
+
+      const refs = [htmlFile, audioFile, imageFile, anyFile].filter(Boolean);
+      if (refs.some(r => !r._local && !r._cloud)) {
+        if (btn) btn.disabled = false;
+        if (status) status.textContent = "";
+        showToast("The file could not be stored. Please check your connection and try again.");
+        return;
+      }
+      const cloudFailed = refs.some(r => !r._cloud);
+      refs.forEach(r => { delete r._local; delete r._cloud; });
+
+      db.homeworks.push({
+        id: "hw_" + Date.now(),
+        teacherId: session.userId,
+        groupId,
+        type,
+        customName,
+        answerKey: [],
+        title,
+        text,
+        questionsText: "",
+        htmlFile,
+        audioFile,
+        anyFile,
+        imageFile,
+        words,
+        createdAt: new Date().toLocaleDateString("en-GB")
+      });
+
+      saveDB();
+      closeModal();
+      showToast(cloudFailed
+        ? `"${title}" saved on this device only — the cloud upload failed, so students on other devices cannot open the file yet.`
+        : `"${title}" has been published to the group!`);
+    }
+
+    // ----- Teacher: view an assignment -----
+    function viewHomeworkDetail(hwId) {
+      const hw = db.homeworks.find(h => h.id === hwId);
+      if (!hw) return;
+
+      let html = `<p style="font-size:13px;color:var(--ink-500);margin-bottom:12px;">Type: <strong>${escapeHtml(hwLabel(hw))}</strong> • Published: ${escapeHtml(hw.createdAt || "")}</p>`;
+      if (hw.htmlFile) {
+        html += `<div class="vocab-item"><div class="vocab-en">CDI test file: ${escapeHtml(hw.htmlFile.name)}</div>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="closeModal();openCdiRunner('${hw.id}', true)">▶ Preview the test (nothing is saved)</button></div>`;
+      }
+      if (hw.audioFile) {
+        html += `<div class="cdi-audio-bar"><div style="font-weight:700;font-size:13px;">🎧 Audio: ${escapeHtml(hw.audioFile.name)}</div>${fileTag(hw.audioFile, "audio")}</div>`;
+      }
+      if (hw.text) {
+        html += `<div class="vocab-item"><div class="vocab-en">Content / Passage:</div><div style="margin-top:6px;white-space:pre-line;line-height:1.7;">${escapeHtml(hw.text)}</div></div>`;
+      }
+      if (hw.questionsText) {
+        html += `<div class="vocab-item"><div class="vocab-en">Questions:</div><div style="margin-top:6px;white-space:pre-line;">${escapeHtml(hw.questionsText)}</div></div>`;
+      }
+      if (hw.imageFile) {
+        html += `<div class="vocab-item"><div class="vocab-en">Image:</div>${fileTag(hw.imageFile, "img")}</div>`;
+      }
+      if (hw.anyFile) {
+        html += `<div class="vocab-item"><div class="vocab-en">Attachment: ${escapeHtml(hw.anyFile.name)}</div>${fileTag(hw.anyFile, "link")}</div>`;
+      }
+      if (hw.answerKey && hw.answerKey.length > 0) {
+        html += `<div class="vocab-item"><div class="vocab-en">Answer Key (${hw.answerKey.length} items):</div><div style="margin-top:6px;font-size:13px;">${hw.answerKey.map((k, i) => `<strong>${i + 1}.</strong> ${escapeHtml(k)}`).join(" &nbsp;|&nbsp; ")}</div></div>`;
+      }
+      if (hw.words && hw.words.length > 0) {
+        html += hw.words.map((w, idx) => `
+          <div class="vocab-item">
+            <div class="vocab-en">${idx + 1}. ${escapeHtml(w.en)} — <span style="color:var(--ink-900);">${escapeHtml(wm(w))}</span></div>
+            ${w.example ? `<div class="vocab-ex">${escapeHtml(w.example)}</div>` : ""}
+          </div>
+        `).join("");
+      }
+
+      openModal(hw.title || "Assignment Details", html, hw.type === "reading" || hw.type === "listening");
+    }
+
+    // ----- Teacher: inspect a student's first attempt -----
+    function teacherInspectStudent(studentId) {
+      if (session.role !== "teacher") {
+        showToast("Only teachers can inspect student submissions!");
+        return;
+      }
+      const st = db.students.find(s => s.id === studentId);
+      if (!st) return;
+
+      const subs = st.submissions || {};
+      const groupHws = db.homeworks.filter(h => h.groupId === st.groupId);
+
+      if (groupHws.length === 0) {
+        openModal(`${st.name} — Submissions`, `<div class="empty-state">No assignments have been assigned to this group yet.</div>`);
+        return;
+      }
+
+      const body = groupHws.map(h => {
+        const r = subs[h.id];
+        const done = !!r;
+        const badgeText = !done
+          ? "Pending"
+          : (r.score != null ? `First Score: ${r.score}%` : "Completed");
+
+        let details = `<div style="font-size:12.5px;color:var(--ink-500);margin-top:4px;">Not submitted yet.</div>`;
+        if (done) {
+          const timeInfo = r.secs != null ? ` • Time Taken: <strong>${fmtT(r.secs)}</strong>` : "";
+          const atInfo = r.at ? ` • Submitted: ${escapeHtml(r.at)}` : "";
+          const bandInfo = r.band != null ? ` • Band: <strong>${escapeHtml(r.band)}</strong>` : "";
+          const scoreLine = r.score != null
+            ? `Correct: <strong>${r.correct}/${r.total} (${r.score}%)</strong>${bandInfo}`
+            : `Status: <strong>Submitted</strong>${bandInfo}`;
+          details = `<div style="font-size:13px;margin-top:6px;color:var(--ink-700);">${scoreLine}${timeInfo}${atInfo}</div>`;
+
+          if (r.cdi) {
+            if (r.snippet) {
+              details += `<div style="margin-top:8px;padding:10px;background:#fff;border-radius:10px;border:1px solid var(--border-soft);font-size:12.5px;white-space:pre-line;"><strong>Result shown on the test page:</strong>\n${escapeHtml(r.snippet)}</div>`;
+            }
+            if (r.answersSnap && r.answersSnap.length) {
+              details += `<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;font-size:12.5px;color:var(--red-800);">Student's answers (${r.answersSnap.length})</summary>
+                <div style="font-size:12.5px;margin-top:6px;">${r.answersSnap.map(a => `<div>${escapeHtml(a)}</div>`).join("")}</div></details>`;
+            }
+          }
+          if ((h.type === "reading" || h.type === "listening") && r.answers && r.answers.length) {
+            const key = h.answerKey || [];
+            details += `<div style="font-size:12.5px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft);">
+              ${r.answers.map((a, i) => {
+                const isOk = key[i] !== undefined && normAns(a) === normAns(key[i]);
+                return `<div><strong>Q${i + 1}:</strong> ${escapeHtml(a || "—")} ${key[i] !== undefined ? (isOk ? `<span style="color:var(--green-600);font-weight:700;">✓</span>` : `<span style="color:var(--red-600);font-weight:700;">✗ (Key: ${escapeHtml(key[i])})</span>`) : ""}</div>`;
+              }).join("")}
+            </div>`;
+          }
+          if (r.text) {
+            details += `<div style="margin-top:8px;padding:10px;background:#fff;border-radius:10px;border:1px solid var(--border-soft);font-size:13px;white-space:pre-line;"><strong>Written Response:</strong>\n${escapeHtml(r.text)}</div>`;
+          }
+          if (r.audioRef) {
+            details += `<div style="margin-top:8px;">${fileTag(r.audioRef, "audio")}</div>`;
+          } else if (r.audioUrl) {
+            details += `<audio controls src="${r.audioUrl}" style="width:100%;margin-top:8px;"></audio>`;
+          }
+        }
+
+        return `
+          <div class="vocab-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="color:var(--red-800);">${escapeHtml(hwLabel(h))}: ${escapeHtml(h.title || "")}</strong>
+              <span class="badge ${done ? "badge-green" : ""}">${badgeText}</span>
+            </div>
+            ${details}
+          </div>
+        `;
+      }).join("");
+
+      openModal(`${st.name} — First Attempt Results (${calcStudentPercent(st)}%)`, body);
+    }
+
+    // Student Registration & Panel
+    function populateTeachersForStudent() {
+      const sel = document.getElementById("selectTeacherForStudent");
+      if (db.teachers.length === 0) {
+        sel.innerHTML = `<option value="">No teachers available yet</option>`;
+        document.getElementById("selectGroupForStudent").innerHTML = `<option value="">Select a teacher first</option>`;
+        return;
+      }
+      sel.innerHTML = db.teachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");
+      populateGroupsForStudent();
+    }
+
+    function populateGroupsForStudent() {
+      const teacherId = document.getElementById("selectTeacherForStudent").value;
+      const grpSel = document.getElementById("selectGroupForStudent");
+      const groups = db.groups.filter(g => g.teacherId === teacherId);
+      if (groups.length === 0) {
+        grpSel.innerHTML = `<option value="">No groups available for this teacher</option>`;
+        return;
+      }
+      grpSel.innerHTML = groups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("");
+    }
+
+    document.getElementById("studentRegForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("studentFullName").value.trim();
+      const teacherId = document.getElementById("selectTeacherForStudent").value;
+      const groupId = document.getElementById("selectGroupForStudent").value;
+
+      if (!name || !teacherId || !groupId) {
+        showToast("Please fill in your full name, teacher, and group!");
+        return;
+      }
+
+      const teacher = db.teachers.find(t => t.id === teacherId);
+      const group = db.groups.find(g => g.id === groupId);
+
+      db.studentJoinRequests.push({
+        id: "sreq_" + Date.now(),
+        studentName: name,
+        email: session.email,
+        teacherId,
+        groupId,
+        status: "pending"
+      });
+
+      saveDB();
+      document.getElementById("studentPendingBox").classList.remove("hidden");
+      showToast(`Join request sent to ${teacher ? teacher.name : "Teacher"} for "${group ? group.name : "Group"}".`);
+    });
+
+    function calcStudentPercent(student) {
+      const groupHws = db.homeworks.filter(h => h.groupId === student.groupId);
+      if (groupHws.length > 0) {
+        const subs = student.submissions || {};
+        const doneCount = groupHws.filter(h => !!subs[h.id]).length;
+        return Math.min(100, Math.round((doneCount / groupHws.length) * 100));
+      }
+      const doneSkills = (student.completedSkills || []).length;
+      return Math.min(100, Math.round((doneSkills / 5) * 100));
+    }
+
+    function openStudentPanel() {
+      const st = db.students.find(s => s.id === session.userId);
+      if (!st || !st.approved) return;
+
+      hideAllViews();
+      document.getElementById("studentPanel").classList.remove("hidden");
+      showStudentTab("home");
+    }
+
+    function renderStudentPanel() {
+      const st = db.students.find(s => s.id === session.userId);
+      if (!st) return;
+
+      const teacher = db.teachers.find(t => t.id === st.teacherId);
+      const group = db.groups.find(g => g.id === st.groupId);
+
+      document.getElementById("studentDisplayName").textContent = st.name;
+      document.getElementById("studentDisplayGroupInfo").textContent =
+        `${group ? group.name : "Group"} • Teacher: ${teacher ? teacher.name : "Teacher"}`;
+
+      const avatarCircle = document.getElementById("studentAvatarCircle");
+      if (st.avatar) {
+        avatarCircle.innerHTML = `<img src="${st.avatar}" alt="Avatar" />`;
+      } else {
+        avatarCircle.textContent = st.name.charAt(0).toUpperCase();
+      }
+
+      const pct = calcStudentPercent(st);
+      document.getElementById("studentHwPercent").textContent = `${pct}%`;
+      document.getElementById("studentHwDate").textContent = new Date().toLocaleDateString("en-GB");
+      document.getElementById("studentHwBar").style.width = `${pct}%`;
+
+      const hero = document.getElementById("studentHomeworkHero");
+      if (pct >= 80) {
+        hero.classList.add("passed-80");
+      } else {
+        hero.classList.remove("passed-80");
+      }
+
+      renderStudentAssignmentsList(st);
+      renderStudentClassmates(st);
+      renderStudentExtras(st);
+    }
+
+    function handleStudentAvatarChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const st = db.students.find(s => s.id === session.userId);
+        if (st) {
+          st.avatar = reader.result;
+          saveDB();
+          showToast("Profile photo updated!");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Unified Assignment List for Student (Reading, Listening, Speaking, Writing, Vocabulary, Other)
+    function renderStudentAssignmentsList(student) {
+      const box = document.getElementById("studentAllAssignmentsList");
+      const groupHws = db.homeworks.filter(h => h.groupId === student.groupId);
+
+      if (groupHws.length === 0) {
+        setHtml(box, `<div class="empty-state">Your teacher has not published any assignments for this group yet.</div>`);
+        return;
+      }
+
+      const subs = student.submissions || {};
+      const html = groupHws.map(hw => {
+        const firstSub = subs[hw.id];
+        const done = !!firstSub;
+        const typeName = hwLabel(hw);
+
+        let metaText = `${typeName} • ${escapeHtml(hw.createdAt || "")}`;
+        if (done) {
+          if (firstSub.score != null) metaText += ` • First Score: ${firstSub.score}% (${firstSub.correct}/${firstSub.total})${firstSub.band != null ? ` • Band ${firstSub.band}` : ""}`;
+          if (firstSub.secs != null) metaText += ` • Time: ${fmtT(firstSub.secs)}`;
+        } else {
+          if ((hw.type === "reading" || hw.type === "listening") && hw.htmlFile) metaText += ` • Interactive CDI test`;
+          else if (hw.type === "reading" || hw.type === "listening") metaText += ` • ${(hw.answerKey || []).length} Questions`;
+          if (hw.type === "vocabulary") metaText += ` • ${(hw.words || []).length} Words (Flashcards + Quiz)`;
+        }
+
+        const btnLabel = done
+          ? (hw.type === "vocabulary" ? "Study / Retake" : "Practice Again")
+          : "Start Assignment";
+
+        return `
+          <div class="skill-row ${done ? "completed" : ""}">
+            <div>
+              <div style="font-weight: 800; font-size: 15.5px; color: ${done ? "var(--green-600)" : "var(--red-800)"};">
+                ${escapeHtml(hw.title || typeName)} <span class="badge ${done ? "badge-green" : ""}">${escapeHtml(typeName)}${done ? " ✓" : ""}</span>
+              </div>
+              <div style="font-size: 12.5px; color: var(--ink-500); margin-top: 3px;">${metaText}</div>
+            </div>
+            <button class="btn ${done ? "btn-soft" : "btn-primary"} btn-sm" onclick="openAssignmentWorkspace('${hw.id}')">
+              ${btnLabel}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      setHtml(box, html);
+    }
+
+    // ===== ASSIGNMENT WORKSPACE: UNLIMITED TIMER + FIRST-SUBMISSION LOCK =====
+    const fmtT = n => {
+      n = Math.max(0, Math.floor(n));
+      const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), s = n % 60;
+      return (h ? String(h).padStart(2, "0") + ":" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    };
+    const normAns = x => String(x ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+
+    // The timer has NO limit. It only measures how long the student actively works on the task
+    // (it pauses while the tab is hidden and continues if the student closes and reopens the task).
+    const TT = { hwId: null, base: 0, since: null, badge: null, handle: null };
+
+    function timerElapsed() {
+      return Math.floor(TT.base + (TT.since ? (Date.now() - TT.since) / 1000 : 0));
+    }
+    function timerTick() {
+      if (TT.badge) {
+        TT.badge.textContent = `⏱ ${fmtT(timerElapsed())}`;
+        TT.badge.classList.remove("hidden");
+      }
+    }
+    function timerStart(hwId, base, badgeEl) {
+      haltTimer();
+      TT.hwId = hwId;
+      TT.base = base || 0;
+      TT.since = Date.now();
+      TT.badge = badgeEl || null;
+      timerTick();
+      TT.handle = setInterval(timerTick, 1000);
+    }
+    function haltTimer() {
+      if (TT.handle) clearInterval(TT.handle);
+      TT.handle = null;
+      if (TT.since) { TT.base += (Date.now() - TT.since) / 1000; TT.since = null; }
+      TT.hwId = null;
+      if (TT.badge) TT.badge.classList.add("hidden");
+      TT.badge = null;
+    }
+    // Stop the timer and return the final time in seconds (used when an attempt is submitted)
+    function finishTimer() {
+      const s = Math.max(1, timerElapsed());
+      haltTimer();
+      return s;
+    }
+    // Save the running time of an unfinished first attempt so it continues next time
+    function persistTimerProgress(toCloud) {
+      const task = window._activeTask;
+      if (!TT.hwId || !task || !task.isFirstAttempt) return;
+      const st = db.students.find(s => s.id === session.userId);
+      if (!st) return;
+      st.timers = st.timers || {};
+      st.timers[TT.hwId] = timerElapsed();
+      if (toCloud) {
+        saveDB();
+      } else {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch {}
+      }
+    }
+    function stopTaskTimer() {
+      persistTimerProgress(true);
+      haltTimer();
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        persistTimerProgress(false);
+        if (TT.since) { TT.base += (Date.now() - TT.since) / 1000; TT.since = null; }
+      } else if (TT.hwId && !TT.since) {
+        TT.since = Date.now();
+      }
+    });
+    window.addEventListener("pagehide", () => persistTimerProgress(false));
+
+    function startModalTimer(hwId, base) {
+      timerStart(hwId, base, document.getElementById("modalHeaderTimer"));
+    }
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let currentRecordedAudioUrl = null;
+
+    function openAssignmentWorkspace(hwId) {
+      const st = db.students.find(s => s.id === session.userId);
+      const hw = db.homeworks.find(h => h.id === hwId);
+      if (!st || !hw) return;
+
+      st.submissions = st.submissions || {};
+      st.timers = st.timers || {};
+      const prevSub = st.submissions[hwId];
+      const isFirstAttempt = !prevSub;
+      const base = isFirstAttempt ? (st.timers[hwId] || 0) : 0;
+
+      // New-style CDI tests (uploaded .html file) open in the full-screen runner
+      if ((hw.type === "reading" || hw.type === "listening") && hw.htmlFile) {
+        openCdiRunner(hwId, false);
+        return;
+      }
+
+      window._activeTask = { hwId, isFirstAttempt };
+
+      const repeatBanner = !isFirstAttempt
+        ? `<div class="vocab-item" style="border-left:4px solid var(--red-600);background:#fff5f5;">
+            <strong style="color:var(--red-800);">Practice Mode (Repeat Attempt):</strong>
+            <span style="font-size:13px;color:var(--ink-700);">Your first submission is already saved${prevSub.score != null ? ` (${prevSub.score}%)` : ""}${prevSub.secs != null ? ` in ${fmtT(prevSub.secs)}` : ""}. This repeat attempt will not overwrite your saved score or time.</span>
+          </div>`
+        : `<div style="font-size:12.5px;color:var(--ink-500);margin-bottom:12px;">
+            ⏱ The timer has no time limit — it only records how long you take. Your first submission and completion time are saved for your teacher.
+          </div>`;
+
+      // 1. LEGACY TEXT-BASED READING / LISTENING (assignments created before CDI file upload existed)
+      if (hw.type === "reading" || hw.type === "listening") {
+        const key = hw.answerKey || [];
+        const qCount = Math.max(key.length, 1);
+
+        let leftPane = "";
+        if (hw.audioFile) {
+          leftPane += `
+            <div class="cdi-audio-bar">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:13.5px;">🎧 Audio Player — ${escapeHtml(hw.audioFile.name)}</strong>
+              </div>
+              ${fileTag(hw.audioFile, "audio")}
+            </div>
+          `;
+        }
+        if (hw.text) leftPane += `<div style="white-space:pre-line;">${escapeHtml(hw.text)}</div>`;
+        if (hw.questionsText) {
+          leftPane += `<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);white-space:pre-line;"><strong>Questions:</strong>\n${escapeHtml(hw.questionsText)}</div>`;
+        }
+        if (hw.imageFile) leftPane += fileTag(hw.imageFile, "img");
+        if (hw.anyFile) leftPane += `<div style="margin-top:12px;">${fileTag(hw.anyFile, "link")}</div>`;
+        if (!leftPane) leftPane = `<div class="empty-state">No passage text provided.</div>`;
+
+        const rightPane = `
+          <div style="font-weight:800;color:var(--red-800);margin-bottom:12px;">Answer Sheet (${key.length ? key.length + " Questions" : "Response"})</div>
+          ${key.length
+            ? Array.from({ length: qCount }, (_, i) => `
+                <div class="form-group" style="margin-bottom:11px;">
+                  <label class="form-label" for="cdi_q_${i}">Question ${i + 1}</label>
+                  <input type="text" id="cdi_q_${i}" class="form-input" placeholder="Type answer for Q${i + 1}..." autocomplete="off" />
+                </div>
+              `).join("")
+            : `<div class="form-group"><label class="form-label" for="cdi_q_0">Your Answer</label><textarea id="cdi_q_0" class="form-textarea" placeholder="Write your answers here..."></textarea></div>`
+          }
+          <button type="button" class="btn btn-success" style="width:100%;margin-top:8px;" onclick="submitCdiTask()">
+            Submit Answers
+          </button>
+        `;
+
+        openModal(`${hwLabel(hw)}: ${hw.title}`, `
+          ${repeatBanner}
+          <div class="cdi-split">
+            <div class="cdi-passage-pane">${leftPane}</div>
+            <div class="cdi-questions-pane">${rightPane}</div>
+          </div>
+        `, true);
+        startModalTimer(hwId, base);
+        return;
+      }
+
+      // 2. VOCABULARY (MEMORIZE FLASHCARDS + MULTIPLE-CHOICE QUIZ)
+      if (hw.type === "vocabulary") {
+        const words = hw.words || [];
+        if (words.length === 0) {
+          window._activeTask = null;
+          openModal(hw.title || "Vocabulary", `<div class="empty-state">No vocabulary words in this assignment.</div>`);
+          return;
+        }
+        window._vocabState = {
+          hwId,
+          words,
+          cardIdx: 0,
+          showMeaning: true,
+          quizIdx: 0,
+          quizCorrect: 0,
+          quizAnswered: false,
+          finalSecs: null,
+          quizOrder: shuffleArray(words.map((_, idx) => idx))
+        };
+
+        openModal(`Vocabulary: ${hw.title}`, `
+          ${repeatBanner}
+          <div class="vocab-tabs">
+            <button type="button" class="vocab-tab-btn" id="vtabCards" onclick="switchVocabMode('cards')">📇 Memorize</button>
+            <button type="button" class="vocab-tab-btn" id="vtabQuiz" onclick="switchVocabMode('quiz')">🎯 Quiz</button>
+          </div>
+          <div id="vocabModeContainer"></div>
+        `, false);
+        startModalTimer(hwId, base);
+        renderVocabMenu();
+        return;
+      }
+
+      // 3. SPEAKING / WRITING / OTHER
+      currentRecordedAudioUrl = null;
+      let html = repeatBanner;
+      if (hw.text) {
+        html += `<div class="vocab-item"><div class="vocab-en">Task Prompt:</div><div style="margin-top:6px;white-space:pre-line;line-height:1.65;">${escapeHtml(hw.text)}</div></div>`;
+      }
+      if (hw.imageFile) html += `<div class="vocab-item">${fileTag(hw.imageFile, "img")}</div>`;
+      if (hw.anyFile) html += `<div class="vocab-item">${fileTag(hw.anyFile, "link")}</div>`;
+      if (hw.type === "speaking") {
+        html += `
+          <div class="audio-rec-box">
+            <div style="font-weight: 800; color: var(--red-800); margin-bottom: 8px;">🎤 Voice Recorder (Speaking)</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="startRecBtn" onclick="startVoiceRecording()">● Start Recording</button>
+              <button type="button" class="btn btn-soft btn-sm" id="stopRecBtn" onclick="stopVoiceRecording()" disabled>■ Stop</button>
+            </div>
+            <div id="recStatusText" style="font-size: 12px; color: var(--ink-500); margin-top: 6px;">Press Start Recording to capture your spoken response.</div>
+            <audio id="recordedAudioPreview" controls style="width: 100%; margin-top: 10px; display:none;"></audio>
+          </div>
+        `;
+      }
+      html += `
+        <div class="form-group" style="margin-top: 12px;">
+          <label class="form-label" for="studentSkillAnswer">Your Written Response / Notes</label>
+          <textarea id="studentSkillAnswer" class="form-textarea" placeholder="Write your response here...">${escapeHtml((prevSub && prevSub.text) || "")}</textarea>
+        </div>
+        <button type="button" class="btn btn-success" id="generalSubmitBtn" style="width: 100%;" onclick="submitGeneralTask()">
+          Submit Assignment
+        </button>
+      `;
+
+      openModal(`${hwLabel(hw)}: ${hw.title}`, html, false);
+      startModalTimer(hwId, base);
+    }
+
+    // ===== CDI TEST RUNNER (full-screen, opens the teacher's .html file as it is) =====
+    // This function is stringified and injected INTO the teacher's test page.
+    // It must stay self-contained (no outer variables) and ES5-friendly.
+    function eduFrameBootstrap(cfg) {
+      var parentWin = window.parent;
+      function post(msg) { try { msg.edu = true; parentWin.postMessage(msg, "*"); } catch (e) {} }
+      var isLocal = function (u) { return !!u && !/^(data:|blob:|https?:|\/\/)/i.test(u); };
+
+      // ---- 1. Connect the teacher's audio file to the test's audio ----
+      if (cfg.audioUrl) {
+        var mainSrc = null;
+        var pick = function (u) {
+          if (!isLocal(u)) return u;
+          if (mainSrc === null) mainSrc = u;
+          return u === mainSrc ? cfg.audioUrl : u;
+        };
+        try {
+          var OrigAudio = window.Audio;
+          var NewAudio = function (src) {
+            var a = new OrigAudio();
+            if (src !== undefined) a.src = pick(src);
+            return a;
+          };
+          NewAudio.prototype = OrigAudio.prototype;
+          window.Audio = NewAudio;
+        } catch (e) {}
+        try {
+          var d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "src");
+          if (d && d.set) {
+            Object.defineProperty(HTMLMediaElement.prototype, "src", {
+              configurable: true,
+              enumerable: d.enumerable,
+              get: d.get,
+              set: function (v) { d.set.call(this, pick(v)); }
+            });
+          }
+        } catch (e) {}
+        var fixAudio = function () {
+          var list = document.querySelectorAll("audio, video");
+          for (var i = 0; i < list.length; i++) {
+            var m = list[i];
+            var s = m.getAttribute("src");
+            if (isLocal(s)) {
+              var p = pick(s);
+              if (p !== s) m.src = p;
+            }
+            var srcs = m.querySelectorAll("source");
+            var reload = false;
+            for (var j = 0; j < srcs.length; j++) {
+              var ss = srcs[j].getAttribute("src");
+              if (isLocal(ss)) {
+                var pp = pick(ss);
+                if (pp !== ss) { srcs[j].setAttribute("src", pp); reload = true; }
+              }
+            }
+            if (reload) { try { m.load(); } catch (e) {} }
+          }
+        };
+        document.addEventListener("DOMContentLoaded", fixAudio);
+        try {
+          new MutationObserver(fixAudio).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+        } catch (e) {}
+      }
+
+      // ---- 2. Read the test result ----
+      var lastAlert = "";
+      function bodyText() {
+        var b = document.body;
+        return (b ? (b.innerText || b.textContent || "") : "").replace(/\s+/g, " ").trim();
+      }
+      function parseResult(text) {
+        var out = { correct: null, total: null, band: null, strong: false };
+        var m = text.match(/(?:score|results?|correct(?: answers?)?|you (?:got|scored|answered|have))[^0-9]{0,40}(\d{1,3})\s*(?:\/|out of|of)\s*(\d{1,3})/i);
+        if (m && +m[2] > 0 && +m[1] <= +m[2]) { out.correct = +m[1]; out.total = +m[2]; out.strong = true; }
+        if (!out.strong) {
+          var c = text.match(/\bcorrect(?: answers?)?\s*[:=\-]?\s*(\d{1,3})\b/i);
+          var w = text.match(/\b(?:incorrect|wrong)(?: answers?)?\s*[:=\-]?\s*(\d{1,3})\b/i);
+          if (c && w) {
+            out.correct = +c[1];
+            out.total = +c[1] + +w[1];
+            var u = text.match(/\b(?:unanswered|skipped|blank)\s*[:=\-]?\s*(\d{1,3})\b/i);
+            if (u) out.total += +u[1];
+            out.strong = out.total > 0;
+          }
+        }
+        var b = text.match(/\bband(?: score)?\s*[:=\-]?\s*(\d(?:\.\d)?)\b/i);
+        if (b && +b[1] <= 9) out.band = +b[1];
+        return out;
+      }
+      function snapshot() {
+        var out = [];
+        var els = document.querySelectorAll("input, select, textarea");
+        for (var i = 0; i < els.length && out.length < 300; i++) {
+          var el = els[i];
+          var t = (el.type || "").toLowerCase();
+          var v = "";
+          if (t === "radio" || t === "checkbox") { if (!el.checked) continue; v = el.value || "checked"; }
+          else if (t === "button" || t === "submit" || t === "file" || t === "hidden" || t === "range" || t === "reset") continue;
+          else v = el.value;
+          if (v === "" || v == null) continue;
+          out.push((el.name || el.id || ("field " + (i + 1))) + ": " + String(v).slice(0, 200));
+        }
+        return out;
+      }
+      function collect() {
+        var text = bodyText();
+        var res = parseResult((lastAlert ? lastAlert + " " : "") + text);
+        res.key = res.correct + "/" + res.total;
+        res.snippet = lastAlert ? lastAlert.slice(0, 600) : text.slice(-500);
+        res.answers = snapshot();
+        return res;
+      }
+      window.__eduCollect = collect;
+
+      // ---- 3. Detect the moment the test shows its result ----
+      var baseline = null, sentKey = "", timer = null;
+      function check() {
+        var res = collect();
+        if (!res.strong) return;
+        if (baseline && baseline.strong && baseline.key === res.key) return;
+        if (res.key === sentKey) return;
+        sentKey = res.key;
+        post({ type: "result", res: res });
+      }
+      function schedule() { clearTimeout(timer); timer = setTimeout(check, 800); }
+      var origAlert = window.alert;
+      window.alert = function (msg) {
+        lastAlert = String(msg);
+        schedule();
+        try { return origAlert.apply(window, arguments); } catch (e) {}
+      };
+      setTimeout(function () {
+        baseline = parseResult(bodyText());
+        baseline.key = baseline.correct + "/" + baseline.total;
+        try {
+          new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+        } catch (e) {}
+      }, 1500);
+    }
+
+    function buildCdiSrcdoc(html, audioUrl) {
+      const boot = "(" + eduFrameBootstrap.toString() + ")(" + JSON.stringify({ audioUrl: audioUrl || "" }) + ");";
+      const tag = "<script>" + boot.replace(/<\/script/gi, "<\\/script") + "<\/script>";
+      if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, m => m + tag);
+      if (/<html[^>]*>/i.test(html)) return html.replace(/<html[^>]*>/i, m => m + "<head>" + tag + "</head>");
+      return tag + html;
+    }
+
+    let cdiState = null;
+
+    async function openCdiRunner(hwId, preview) {
+      const hw = db.homeworks.find(h => h.id === hwId);
+      if (!hw || !hw.htmlFile) return;
+      const st = preview ? null : db.students.find(s => s.id === session.userId);
+      if (!preview && !st) return;
+
+      let isFirstAttempt = false, base = 0, prevSub = null;
+      if (!preview) {
+        st.submissions = st.submissions || {};
+        st.timers = st.timers || {};
+        prevSub = st.submissions[hwId];
+        isFirstAttempt = !prevSub;
+        base = isFirstAttempt ? (st.timers[hwId] || 0) : 0;
+      }
+
+      const token = Date.now() + Math.random();
+      cdiState = { hwId, preview: !!preview, isFirstAttempt, saved: false, token, urls: [] };
+      window._activeTask = preview ? null : { hwId, isFirstAttempt };
+
+      const runner = document.getElementById("cdiRunner");
+      const frame = document.getElementById("cdiFrame");
+      const info = document.getElementById("cdiRunnerInfo");
+      const timerBadge = document.getElementById("cdiRunnerTimer");
+      const finishBtn = document.getElementById("cdiFinishBtn");
+      const audioBox = document.getElementById("cdiRunnerAudio");
+      const audioEl = document.getElementById("cdiRunnerAudioEl");
+
+      document.getElementById("cdiRunnerTitle").textContent = `${hwLabel(hw)}: ${hw.title || ""}`;
+      info.className = "cdi-runner-info";
+      info.textContent = "Loading the test…";
+      audioBox.classList.add("hidden");
+      audioEl.removeAttribute("src");
+      frame.removeAttribute("srcdoc");
+      finishBtn.classList.toggle("hidden", !!preview);
+      finishBtn.disabled = false;
+      finishBtn.textContent = "Finish & Save";
+      timerBadge.classList.add("hidden");
+      runner.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+
+      let htmlText = "", audioUrl = "";
+      try {
+        const hb = await getFileBlob(hw.htmlFile);
+        if (!hb) throw new Error("missing html");
+        htmlText = await hb.text();
+        if (hw.audioFile) {
+          const ab = await getFileBlob(hw.audioFile);
+          if (ab) { audioUrl = URL.createObjectURL(ab); cdiState && cdiState.token === token && cdiState.urls.push(audioUrl); }
+        }
+      } catch {
+        if (cdiState && cdiState.token === token) {
+          info.textContent = "⚠ The test file could not be loaded. Check your internet connection or ask your teacher to upload it again.";
+        }
+        return;
+      }
+      if (!cdiState || cdiState.token !== token) return;
+
+      // If the page has its own audio, connect the teacher's file to it; otherwise show a player above the test
+      const ownAudio = /<audio|new\s+Audio|\.(?:mp3|wav|m4a|ogg|aac)\b|data:audio/i.test(htmlText);
+      if (audioUrl && !ownAudio) {
+        audioEl.src = audioUrl;
+        audioBox.classList.remove("hidden");
+      }
+      frame.srcdoc = buildCdiSrcdoc(htmlText, ownAudio ? audioUrl : "");
+
+      if (preview) {
+        info.textContent = "Preview mode — this is exactly what students see. Nothing is saved.";
+      } else if (isFirstAttempt) {
+        info.textContent = "⏱ No time limit — the timer only records how long you take. Finish the test and use its own Submit / Check button: your result and time are saved automatically. If nothing is saved, press “Finish & Save”.";
+        timerStart(hwId, base, timerBadge);
+      } else {
+        info.textContent = `Practice mode — your first result is already saved${prevSub && prevSub.score != null ? ` (${prevSub.score}%)` : ""}${prevSub && prevSub.secs != null ? ` in ${fmtT(prevSub.secs)}` : ""}. This attempt will not change it.`;
+        timerStart(hwId, 0, timerBadge);
+      }
+    }
+
+    function finishCdiTask() {
+      const s = cdiState;
+      if (!s || s.preview || s.saved) return;
+      const frame = document.getElementById("cdiFrame");
+      let res = null;
+      try { res = frame.contentWindow.__eduCollect(); } catch {}
+      if (!res) res = { correct: null, total: null, band: null, strong: false, snippet: "", answers: [] };
+      if (!res.strong && !confirm("The test page did not show a result. Save this attempt as completed? Your time and answers will be sent to your teacher.")) return;
+      saveCdiResult(res);
+    }
+
+    function saveCdiResult(res) {
+      const s = cdiState;
+      if (!s || s.preview || s.saved) return;
+      const st = db.students.find(x => x.id === session.userId);
+      const hw = db.homeworks.find(h => h.id === s.hwId);
+      if (!st || !hw) return;
+      s.saved = true;
+
+      const secs = finishTimer();
+      const hasScore = !!(res.strong && res.total > 0);
+      const score = hasScore ? Math.round((res.correct / res.total) * 100) : null;
+      const info = document.getElementById("cdiRunnerInfo");
+      const finishBtn = document.getElementById("cdiFinishBtn");
+      const timerBadge = document.getElementById("cdiRunnerTimer");
+      timerBadge.textContent = `⏱ ${fmtT(secs)}`;
+      timerBadge.classList.remove("hidden");
+      window._activeTask = null;
+
+      if (s.isFirstAttempt) {
+        st.submissions = st.submissions || {};
+        st.submissions[hw.id] = {
+          score,
+          correct: hasScore ? res.correct : 0,
+          total: hasScore ? res.total : 0,
+          band: res.band != null ? res.band : null,
+          secs,
+          cdi: true,
+          snippet: String(res.snippet || "").slice(0, 600),
+          answersSnap: (res.answers || []).slice(0, 300),
+          at: new Date().toLocaleString("en-GB")
+        };
+        if (st.timers) delete st.timers[hw.id];
+        st.completedSkills = st.completedSkills || [];
+        if (!st.completedSkills.includes(hw.type)) st.completedSkills.push(hw.type);
+        saveDB();
+        info.className = "cdi-runner-info ok";
+        info.textContent = score != null
+          ? `✓ Saved! First result: ${res.correct}/${res.total} (${score}%)${res.band != null ? ` • Band ${res.band}` : ""} • Time: ${fmtT(secs)}. You can review the test, then close it.`
+          : `✓ Saved! Completed in ${fmtT(secs)}. Your teacher will see your answers. You can close the test now.`;
+        showToast(score != null ? `Result saved: ${score}% • Time ${fmtT(secs)}` : `Completed in ${fmtT(secs)} — saved.`);
+      } else {
+        info.className = "cdi-runner-info ok";
+        info.textContent = score != null
+          ? `Practice result: ${res.correct}/${res.total} (${score}%) • Time ${fmtT(secs)} — your first result remains unchanged.`
+          : `Practice completed in ${fmtT(secs)} — your first result remains unchanged.`;
+      }
+      finishBtn.disabled = true;
+      finishBtn.textContent = "Saved ✓";
+      renderStudentPanel();
+    }
+
+    function closeCdiRunner() {
+      const s = cdiState;
+      if (s && !s.preview && s.isFirstAttempt && !s.saved) {
+        if (!confirm("Leave the test? Your timer is saved and keeps counting from here next time, but the answers you entered in the test will be lost.")) return;
+        stopTaskTimer();
+      } else {
+        haltTimer();
+      }
+      if (s) s.urls.forEach(u => { try { URL.revokeObjectURL(u); } catch {} });
+      cdiState = null;
+      window._activeTask = null;
+      const frame = document.getElementById("cdiFrame");
+      frame.removeAttribute("srcdoc");
+      frame.src = "about:blank";
+      const audioEl = document.getElementById("cdiRunnerAudioEl");
+      try { audioEl.pause(); } catch {}
+      audioEl.removeAttribute("src");
+      document.getElementById("cdiRunner").classList.add("hidden");
+      document.body.style.overflow = "";
+      if (session.role === "student") renderStudentPanel();
+    }
+
+    window.addEventListener("message", ev => {
+      const frame = document.getElementById("cdiFrame");
+      if (!frame || !cdiState || ev.source !== frame.contentWindow) return;
+      const d = ev.data;
+      if (!d || typeof d !== "object") return;
+      if (d.edu && d.type === "result" && d.res) {
+        if (cdiState.preview) {
+          showToast(`Preview: result detected — ${d.res.correct}/${d.res.total}. (Not saved in preview mode.)`);
+        } else {
+          saveCdiResult(d.res);
+        }
+      }
+    });
+
+    // ----- Legacy text-based reading / listening submit -----
+    function submitCdiTask() {
+      const task = window._activeTask;
+      if (!task) return;
+      const st = db.students.find(s => s.id === session.userId);
+      const hw = db.homeworks.find(h => h.id === task.hwId);
+      if (!st || !hw) return;
+
+      const key = hw.answerKey || [];
+      const n = Math.max(key.length, 1);
+      const answers = Array.from({ length: n }, (_, i) => (document.getElementById("cdi_q_" + i)?.value || "").trim());
+      const correct = key.length ? key.filter((k, i) => normAns(k) === normAns(answers[i])).length : 0;
+      const score = key.length ? Math.round((correct / key.length) * 100) : null;
+
+      const secs = finishTimer();
+      window._activeTask = null;
+
+      if (task.isFirstAttempt) {
+        st.submissions = st.submissions || {};
+        st.submissions[hw.id] = { score, correct, total: key.length, secs, answers, at: new Date().toLocaleString("en-GB") };
+        if (st.timers) delete st.timers[hw.id];
+        st.completedSkills = st.completedSkills || [];
+        if (!st.completedSkills.includes(hw.type)) st.completedSkills.push(hw.type);
+        saveDB();
+        closeModal();
+        showToast(score != null
+          ? `Submitted! First Score: ${score}% (${correct}/${key.length}) • Time: ${fmtT(secs)}`
+          : `Submitted in ${fmtT(secs)}!`);
+      } else {
+        closeModal();
+        showToast(score != null
+          ? `Practice score: ${score}% (${correct}/${key.length}) — First attempt remains unchanged.`
+          : `Practice completed — First attempt remains unchanged.`);
+      }
+      renderStudentPanel();
+    }
+
+    // ----- Speaking / Writing / Other submit -----
+    async function submitGeneralTask() {
+      const task = window._activeTask;
+      if (!task) return;
+      const st = db.students.find(s => s.id === session.userId);
+      const hw = db.homeworks.find(h => h.id === task.hwId);
+      if (!st || !hw) return;
+
+      const btn = document.getElementById("generalSubmitBtn");
+      if (btn) { if (btn.disabled) return; btn.disabled = true; btn.textContent = "Saving…"; }
+
+      const text = (document.getElementById("studentSkillAnswer")?.value || "").trim();
+      const secs = finishTimer();
+      window._activeTask = null;
+
+      let audioRef = null;
+      if (task.isFirstAttempt && currentRecordedAudioUrl && currentRecordedAudioUrl.startsWith("data:")) {
+        try {
+          const blob = await (await fetch(currentRecordedAudioUrl)).blob();
+          const id = "f_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+          const name = `speaking-${(st.name || "student").replace(/\s+/g, "_")}.webm`;
+          await FileStore.put(id, blob, name);
+          audioRef = { id, name, size: blob.size, mime: blob.type || "audio/webm" };
+        } catch {}
+      }
+
+      const fresh = db.students.find(s => s.id === session.userId) || st;
+      if (task.isFirstAttempt) {
+        fresh.submissions = fresh.submissions || {};
+        fresh.submissions[hw.id] = { text, audioRef, secs, at: new Date().toLocaleString("en-GB") };
+        if (fresh.timers) delete fresh.timers[hw.id];
+        fresh.completedSkills = fresh.completedSkills || [];
+        if (!fresh.completedSkills.includes(hw.type)) fresh.completedSkills.push(hw.type);
+        saveDB();
+        closeModal();
+        showToast(`Assignment submitted in ${fmtT(secs)}!`);
+      } else {
+        closeModal();
+        showToast(`Practice completed — your first submission remains saved.`);
+      }
+      renderStudentPanel();
+    }
+
+    // ===== VOCABULARY: MEMORIZE (FLASHCARDS WITH NEXT BUTTON) & MULTIPLE-CHOICE QUIZ =====
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setVocabTabs(mode) {
+      document.getElementById("vtabCards")?.classList.toggle("active", mode === "cards");
+      document.getElementById("vtabQuiz")?.classList.toggle("active", mode === "quiz");
+    }
+
+    function renderVocabMenu() {
+      const vs = window._vocabState;
+      const box = document.getElementById("vocabModeContainer");
+      if (!vs || !box) return;
+      setVocabTabs("menu");
+      box.innerHTML = `
+        <div class="vocab-menu">
+          <button type="button" class="vocab-menu-card" onclick="switchVocabMode('cards')">
+            <span class="vm-ic">📇</span>
+            <strong>Memorize</strong>
+            <span class="vm-sub">Go through the ${vs.words.length} words one by one</span>
+          </button>
+          <button type="button" class="vocab-menu-card" onclick="switchVocabMode('quiz')">
+            <span class="vm-ic">🎯</span>
+            <strong>Quiz</strong>
+            <span class="vm-sub">Choose the correct meaning for each word</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function switchVocabMode(mode) {
+      const vs = window._vocabState;
+      if (!vs) return;
+      setVocabTabs(mode);
+      if (mode === "cards") {
+        vs.cardIdx = 0;
+        renderVocabFlashcard();
+      } else {
+        vs.quizIdx = 0;
+        vs.quizCorrect = 0;
+        vs.quizAnswered = false;
+        vs.quizOrder = shuffleArray(vs.words.map((_, idx) => idx));
+        renderVocabQuiz();
+      }
+    }
+
+    function renderVocabFlashcard() {
+      const vs = window._vocabState;
+      const box = document.getElementById("vocabModeContainer");
+      if (!vs || !box) return;
+      const w = vs.words[vs.cardIdx];
+      const isLast = vs.cardIdx >= vs.words.length - 1;
+
+      box.innerHTML = `
+        <div class="fc-progress"><div style="width:${((vs.cardIdx + 1) / vs.words.length) * 100}%"></div></div>
+        <div class="fc-count">Word ${vs.cardIdx + 1} of ${vs.words.length}</div>
+        <div class="flashcard-stage" onclick="toggleFlashcardMeaning()" style="cursor:pointer;">
+          <div class="fc-label">English</div>
+          <div class="flashcard-word">${escapeHtml(w.en)}</div>
+          ${vs.showMeaning
+            ? `<div class="fc-label" style="margin-top:6px;">Meaning</div>
+               <div class="flashcard-meaning">${escapeHtml(wm(w))}</div>
+               ${w.example ? `<div class="flashcard-example">${escapeHtml(w.example)}</div>` : ""}`
+            : `<div style="font-size:13px;color:var(--ink-500);margin-top:8px;">Tap the card to show the meaning</div>`
+          }
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn btn-soft" style="flex:1;" onclick="prevFlashcard()" ${vs.cardIdx === 0 ? "disabled" : ""}>← Back</button>
+          ${!isLast
+            ? `<button type="button" class="btn btn-primary" style="flex:3;" onclick="nextFlashcard()">Next →</button>`
+            : `<button type="button" class="btn btn-success" style="flex:3;" onclick="switchVocabMode('quiz')">Start Quiz →</button>`
+          }
+        </div>
+        <div style="text-align:center;margin-top:10px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleFlashcardMeaning()">${vs.showMeaning ? "Hide meaning (test yourself)" : "Show meaning"}</button>
+        </div>
+      `;
+    }
+
+    function toggleFlashcardMeaning() {
+      if (!window._vocabState) return;
+      window._vocabState.showMeaning = !window._vocabState.showMeaning;
+      renderVocabFlashcard();
+    }
+
+    function nextFlashcard() {
+      const vs = window._vocabState;
+      if (!vs || vs.cardIdx >= vs.words.length - 1) return;
+      vs.cardIdx++;
+      renderVocabFlashcard();
+    }
+
+    function prevFlashcard() {
+      const vs = window._vocabState;
+      if (!vs || vs.cardIdx <= 0) return;
+      vs.cardIdx--;
+      renderVocabFlashcard();
+    }
+
+    function renderVocabQuiz() {
+      const vs = window._vocabState;
+      const box = document.getElementById("vocabModeContainer");
+      if (!vs || !box) return;
+
+      if (vs.quizIdx >= vs.quizOrder.length) {
+        const total = vs.quizOrder.length;
+        const score = Math.round((vs.quizCorrect / total) * 100);
+        const task = window._activeTask;
+        if (vs.finalSecs == null) vs.finalSecs = task ? finishTimer() : 0;
+        const secs = vs.finalSecs;
+
+        if (task && task.isFirstAttempt) {
+          const st = db.students.find(s => s.id === session.userId);
+          const hw = db.homeworks.find(h => h.id === task.hwId);
+          if (st && hw) {
+            st.submissions = st.submissions || {};
+            st.submissions[hw.id] = {
+              score,
+              correct: vs.quizCorrect,
+              total,
+              secs,
+              at: new Date().toLocaleString("en-GB")
+            };
+            if (st.timers) delete st.timers[hw.id];
+            st.completedSkills = st.completedSkills || [];
+            if (!st.completedSkills.includes("vocabulary")) st.completedSkills.push("vocabulary");
+            task.isFirstAttempt = false;
+            saveDB();
+            renderStudentPanel();
+          }
+        }
+
+        box.innerHTML = `
+          <div class="flashcard-stage">
+            <div style="font-size:42px;">🏆</div>
+            <div style="font-size:24px;font-weight:800;color:var(--ink-900);">Quiz Completed!</div>
+            <div style="font-size:32px;font-weight:800;color:${score >= 80 ? "var(--green-600)" : "var(--red-700)"};">${score}% (${vs.quizCorrect}/${total})</div>
+            <div style="font-size:13.5px;color:var(--ink-500);">Completion time: <strong>${fmtT(secs)}</strong> • Your first result is saved</div>
+            <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="btn btn-soft" onclick="switchVocabMode('cards')">Review Words</button>
+              <button type="button" class="btn btn-soft" onclick="switchVocabMode('quiz')">Try Again</button>
+              <button type="button" class="btn btn-primary" onclick="closeModal()">Done</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const targetWordIdx = vs.quizOrder[vs.quizIdx];
+      const targetWord = vs.words[targetWordIdx];
+      const correctMeaning = wm(targetWord);
+      vs.quizAnswered = false;
+
+      // Up to 3 wrong options taken from the other words' meanings
+      const otherMeanings = shuffleArray(
+        vs.words.filter((_, idx) => idx !== targetWordIdx).map(w => wm(w))
+      ).filter((v, i, a) => v !== correctMeaning && a.indexOf(v) === i).slice(0, 3);
+
+      const fallbackDistractors = [
+        "to delay or postpone an action",
+        "a temporary lack of resources",
+        "occurring without prior planning",
+        "a feeling of strong approval",
+        "to move slowly and carefully"
+      ];
+      while (otherMeanings.length < 3) {
+        const fb = fallbackDistractors.shift();
+        if (!fb) break;
+        if (!otherMeanings.includes(fb) && fb !== correctMeaning) otherMeanings.push(fb);
+      }
+
+      const options = shuffleArray([correctMeaning, ...otherMeanings]);
+      vs.currentOptions = options;
+      vs.currentCorrectMeaning = correctMeaning;
+
+      box.innerHTML = `
+        <div class="fc-progress"><div style="width:${(vs.quizIdx / vs.quizOrder.length) * 100}%"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--ink-500);">
+          <span>Question ${vs.quizIdx + 1} of ${vs.quizOrder.length}</span>
+          <span>Correct: ${vs.quizCorrect}</span>
+        </div>
+        <div class="quiz-word-box">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;opacity:0.85;margin-bottom:4px;">What does this word mean?</div>
+          <div style="font-size:30px;font-weight:800;">${escapeHtml(targetWord.en)}</div>
+        </div>
+        <div class="quiz-options-grid" id="quizOptionsBox">
+          ${options.map((opt, idx) => `
+            <button type="button" class="quiz-option-btn" id="qopt_${idx}" onclick="selectVocabOption(${idx})">
+              <span><strong>${String.fromCharCode(65 + idx)}.</strong> ${escapeHtml(opt)}</span>
+              <span id="qopt_icon_${idx}"></span>
+            </button>
+          `).join("")}
+        </div>
+        <div id="quizNextArea" style="margin-top:14px;"></div>
+      `;
+    }
+
+    function selectVocabOption(optIdx) {
+      const vs = window._vocabState;
+      if (!vs || vs.quizAnswered) return;
+      vs.quizAnswered = true;
+
+      const chosen = vs.currentOptions[optIdx];
+      const isCorrect = chosen === vs.currentCorrectMeaning;
+      if (isCorrect) vs.quizCorrect++;
+
+      vs.currentOptions.forEach((opt, i) => {
+        const btn = document.getElementById("qopt_" + i);
+        const icon = document.getElementById("qopt_icon_" + i);
+        if (!btn) return;
+        btn.disabled = true;
+        if (opt === vs.currentCorrectMeaning) {
+          btn.classList.add("opt-correct");
+          if (icon) icon.textContent = "✓";
+        } else if (i === optIdx) {
+          btn.classList.add("opt-wrong");
+          if (icon) icon.textContent = "✗";
+        }
+      });
+
+      const nextArea = document.getElementById("quizNextArea");
+      if (nextArea) {
+        const isLast = vs.quizIdx >= vs.quizOrder.length - 1;
+        nextArea.innerHTML = `
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="advanceVocabQuiz()">
+            ${isLast ? "Finish Quiz & Save Score" : "Next Question →"}
+          </button>
+        `;
+      }
+    }
+
+    function advanceVocabQuiz() {
+      const vs = window._vocabState;
+      if (!vs) return;
+      vs.quizIdx++;
+      renderVocabQuiz();
+    }
+
+    // Speaking Voice Recorder
+    async function startVoiceRecording() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => {
+          if (e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = () => {
+            currentRecordedAudioUrl = reader.result;
+            const preview = document.getElementById("recordedAudioPreview");
+            if (preview) {
+              preview.src = currentRecordedAudioUrl;
+              preview.style.display = "block";
+            }
+          };
+          reader.readAsDataURL(blob);
+          stream.getTracks().forEach(track => track.stop());
+        };
+        mediaRecorder.start();
+        document.getElementById("startRecBtn").disabled = true;
+        document.getElementById("stopRecBtn").disabled = false;
+        document.getElementById("recStatusText").textContent = "Recording in progress... Speak clearly.";
+      } catch {
+        showToast("Microphone permission denied or no microphone detected.");
+      }
+    }
+
+    function stopVoiceRecording() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+      if (document.getElementById("startRecBtn")) document.getElementById("startRecBtn").disabled = false;
+      if (document.getElementById("stopRecBtn")) document.getElementById("stopRecBtn").disabled = true;
+      if (document.getElementById("recStatusText")) document.getElementById("recStatusText").textContent = "Audio recorded successfully!";
+    }
+
+    // Classmates Leaderboard
+    function renderStudentClassmates(currentStudent) {
+      const box = document.getElementById("studentClassmatesList");
+      const mates = db.students
+        .filter(s => s.groupId === currentStudent.groupId && s.approved)
+        .sort((a, b) => calcStudentPercent(b) - calcStudentPercent(a));
+
+      if (mates.length === 0) {
+        box.innerHTML = `<div class="empty-state">No other students in this group yet.</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="classmates-table-wrap">
+          <table class="roster-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Student</th>
+                <th>Completion</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${mates.map((m, i) => {
+                const pct = calcStudentPercent(m);
+                const isMe = m.id === currentStudent.id;
+                return `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <div class="mini-avatar">${m.avatar ? `<img src="${m.avatar}" />` : escapeHtml(m.name.charAt(0).toUpperCase())}</div>
+                        <span><strong>${escapeHtml(m.name)}</strong> ${isMe ? `<span class="badge">You</span>` : ""}</span>
+                      </div>
+                    </td>
+                    <td><span class="pct-pill ${pct >= 80 ? "high" : ""}">${pct}%</span></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Live cross-tab & cross-device state synchronization
+    function syncLiveViews(skipReload) {
+      if (!skipReload) {
+        db = mergeDBStates(db, loadDB());
+      }
+      if (!document.getElementById("developerPanel").classList.contains("hidden") && session.isDeveloper) {
+        renderDeveloperPanel();
+      }
+      if (!document.getElementById("teacherPanel").classList.contains("hidden") && session.role === "teacher") {
+        renderTeacherPanel();
+      }
+      if (!document.getElementById("studentPanel").classList.contains("hidden") && session.role === "student") {
+        renderStudentPanel();
+      }
+      if (session.role === "teacher" && !session.userId) {
+        const t = db.teachers.find(item => item.email === session.email && item.approved);
+        if (t) {
+          session.userId = t.id;
+          openTeacherPanel();
+        }
+      }
+      if (session.role === "student" && !session.userId) {
+        const s = db.students.find(item => item.email === session.email && item.approved);
+        if (s) {
+          session.userId = s.id;
+          openStudentPanel();
+        }
+      }
+      if (!document.getElementById("studentOnboarding").classList.contains("hidden")) {
+        populateTeachersForStudent();
+      }
+    }
+
+    window.addEventListener("storage", () => syncLiveViews(false));
+    if (bcChannel) {
+      bcChannel.onmessage = (ev) => {
+        if (ev && ev.data && ev.data.type === "DB_UPDATED") {
+          syncLiveViews(false);
+        }
+      };
+    }
+    setInterval(() => {
+      syncLiveViews(false);
+      pullCloudState();
+    }, 2000);
+    pullCloudState();
+
+    // ===== Navigation & Scoreboard Grid =====
+    const hwLabel = h => {
+      if (h.type === "other") return h.customName || "Other";
+      if (h.type === "reading") return "CDI Reading";
+      if (h.type === "listening") return "CDI Listening";
+      return h.type.charAt(0).toUpperCase() + h.type.slice(1);
+    };
+
+    function setHtml(box, html) {
+      if (!box) return;
+      const f = box.firstElementChild;
+      if (f && f._h === html) return;
+      const sc = f && f.querySelector(".mk-scroll");
+      const l = sc ? sc.scrollLeft : 0, t = sc ? sc.scrollTop : 0;
+      box.innerHTML = "<div></div>";
+      box.firstElementChild.innerHTML = html;
+      box.firstElementChild._h = html;
+      const n = box.querySelector(".mk-scroll");
+      if (n) { n.scrollLeft = l; n.scrollTop = t; }
+    }
+
+    function buildNav(items, cur) {
+      const nav = document.getElementById("bnav");
+      nav.innerHTML = items.map(i => `<button class="${i.k === cur ? "on" : ""}" onclick="navGo('${i.k}')"><span class="ic">${i.ic}</span>${i.l}</button>`).join("");
+      nav.classList.remove("hidden");
+      document.body.classList.add("has-nav");
+    }
+    function navGo(k) { session.role === "teacher" ? showTeacherTab(k) : showStudentTab(k); }
+
+    function marksGrid(gid, meId) {
+      const hws = db.homeworks.filter(h => h.groupId === gid);
+      const sts = db.students.filter(s => s.groupId === gid && s.approved);
+      if (!sts.length) return `<div class="empty-state">No approved students in this group yet.</div>`;
+      const pm = window._mk !== "ok", T = session.role === "teacher";
+      const sub = (s, h) => (s.submissions || {})[h.id];
+      const c = (cls, t) => `<span class="mk-c ${cls}">${t}</span>`;
+      const rows = sts.map(s => {
+        const p = calcStudentPercent(s);
+        const click = T ? ` onclick="teacherInspectStudent('${s.id}')" style="cursor:pointer"` : "";
+        return `<tr>
+          <td class="mk-name ${s.id === meId ? "me" : ""}"${click}><span class="mini-avatar">${s.avatar ? `<img src="${s.avatar}" />` : escapeHtml(s.name.charAt(0).toUpperCase())}</span>${escapeHtml(s.name)}</td>
+          <td>${c(p >= 80 ? "mk-g" : p > 0 ? "mk-y" : "mk-r", p)}</td>
+          ${hws.map(h => {
+            const r = sub(s, h);
+            const ok = !!r;
+            const sc = ok && r.score != null ? r.score : null;
+            const cls = sc == null ? (ok ? "mk-g" : "mk-r") : sc >= 80 ? "mk-g" : sc >= 50 ? "mk-y" : "mk-r";
+            return `<td${click}>${c(cls, pm ? (sc != null ? sc : ok ? 100 : 0) : (ok ? "✓" : "✗"))}</td>`;
+          }).join("")}
+        </tr>`;
+      }).join("");
+      const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      return `<div class="mk-wrap">
+        <div class="mk-top"><strong>${months[new Date().getMonth()]} ${new Date().getFullYear()}</strong>
+          <div class="mk-tg"><button class="${pm ? "on" : ""}" onclick="setMk('pct')">%</button><button class="${pm ? "" : "on"}" onclick="setMk('ok')">✓</button></div></div>
+        <div class="mk-scroll"><table class="mk-tbl"><thead><tr><th class="mk-name">Student</th><th>Total<br>%</th>${hws.map(h => `<th>${escapeHtml(h.createdAt || "")}<br>${escapeHtml(hwLabel(h))}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+        ${hws.length ? "" : `<div class="empty-state" style="color:#cbd5e1;">No assignments published yet.</div>`}
+      </div>`;
+    }
+    function setMk(m) { window._mk = m; session.role === "teacher" ? renderTeacherPanel() : renderStudentPanel(); }
+
+    // Student Tabs
+    function showStudentTab(t) {
+      window._stab = t;
+      document.querySelectorAll("#studentPanel [data-stab]").forEach(e => e.classList.toggle("hidden", e.dataset.stab !== t));
+      buildNav([
+        { k: "home", ic: "👤", l: "Profile" },
+        { k: "homework", ic: "📝", l: "Homework" },
+        { k: "practice", ic: "📚", l: "Vocabulary" },
+        { k: "progress", ic: "📈", l: "Progress" },
+        { k: "more", ic: "☰", l: "Scores" }
+      ], t);
+      window.scrollTo(0, 0);
+    }
+
+    function renderStudentExtras(st) {
+      if (!st) st = db.students.find(s => s.id === session.userId);
+      if (!st) return;
+      const mates = db.students.filter(s => s.groupId === st.groupId && s.approved).sort((a, b) => calcStudentPercent(b) - calcStudentPercent(a));
+      const pct = calcStudentPercent(st);
+      const groupHws = db.homeworks.filter(h => h.groupId === st.groupId);
+      const doneCount = groupHws.filter(h => !!(st.submissions || {})[h.id]).length;
+
+      setHtml(document.getElementById("spProgress"), `
+        <div style="font-size:44px;font-weight:800;color:${pct >= 80 ? "var(--green-600)" : "var(--red-700)"};">${pct}%</div>
+        <div style="height:12px;border-radius:99px;background:#fee2e2;overflow:hidden;margin:8px 0 14px;"><div style="height:100%;width:${pct}%;background:${pct >= 80 ? "var(--green-500)" : "var(--red-500)"};"></div></div>
+        <div class="list-item"><span>Completed Assignments</span><span class="badge">${doneCount} / ${groupHws.length}</span></div>
+        <div class="list-item"><span>Group Rank</span><span class="badge">#${mates.findIndex(m => m.id === st.id) + 1} of ${mates.length}</span></div>
+      `);
+
+      const vocabHws = db.homeworks.filter(h => h.groupId === st.groupId && h.type === "vocabulary");
+      setHtml(document.getElementById("spPractice"), vocabHws.length ? vocabHws.map(hw => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:800;color:var(--red-800);">${escapeHtml(hw.title || "Vocabulary Set")}</div>
+            <div style="font-size:12.5px;color:var(--ink-500);">${(hw.words || []).length} words • Flashcards & Multiple-Choice Quiz</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openAssignmentWorkspace('${hw.id}')">Open Practice</button>
+        </div>
+      `).join("") : `<div class="empty-state">No vocabulary sets uploaded yet.</div>`);
+
+      setHtml(document.getElementById("spMore"), marksGrid(st.groupId, st.id));
+    }
+
+    // Teacher Tabs
+    function showTeacherTab(t) {
+      if (!window._tg) t = "home";
+      window._ttab = t;
+      document.querySelectorAll("#teacherPanel [data-ttab]").forEach(e => e.classList.toggle("hidden", e.dataset.ttab !== t));
+      buildNav(window._tg ? [
+        { k: "home", ic: "🎓", l: "Groups" },
+        { k: "students", ic: "👥", l: "Students" },
+        { k: "homework", ic: "📝", l: "Assignments" },
+        { k: "requests", ic: "🔔", l: "Requests" }
+      ] : [{ k: "home", ic: "🎓", l: "Groups" }], t);
+      renderTeacherPanel();
+      window.scrollTo(0, 0);
+    }
+
+    function selectTeacherGroup(gid) {
+      window._tg = gid;
+      showTeacherTab("students");
+    }
+
+    // Modal Helpers
+    function openModal(title, html, isWide) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      const card = document.getElementById("modalCardBox");
+      if (card) card.classList.toggle("modal-wide", !!isWide);
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+      hydrateFiles(document.getElementById("modalBody"));
+    }
+
+    function closeModal() {
+      stopTaskTimer();
+      window._activeTask = null;
+      document.getElementById("modalBackdrop").classList.add("hidden");
+      document.getElementById("modalBody").innerHTML = "";
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "modalBackdrop") closeModal();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    restoreSession();
+    renderTopbar();
+    setInterval(persistSession, 1000);
+    window.addEventListener("pagehide", persistSession);
+  </script>
+</body>
+</html>
